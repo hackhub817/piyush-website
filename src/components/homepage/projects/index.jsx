@@ -17,7 +17,7 @@ const projects = [
     githubLink: "#",
     liveDemoLink: "https://www.referbiz.in/",
     technologies: ["Node JS", "Express", "MongoDB", "Tailwind", "React", "vitejs"],
-    featured: true, // Takes up 2 columns
+    featured: false, // Takes up 2 columns
   },
   {
     id: 2,
@@ -30,7 +30,7 @@ const projects = [
     githubLink: "",
     liveDemoLink: "https://love-bird.onrender.com/",
     technologies: ["Node JS", "React", "MongoDB", "Express", "Tailwind"],
-    featured: false,
+    featured: true,
   },
   {
     id: 3,

@@ -108,7 +108,9 @@ function HeroSection() {
               </div>
               <div>
                 <span className="mr-2 text-pink-500">@RequestMapping</span>
-                <span className="mr-2 text-amber-300">("/api/v1/engineer")</span>
+                <span className="mr-2 text-amber-300">
+                  ("/api/v1/engineer")
+                </span>
               </div>
               <div>
                 <span className="mr-2 text-pink-500">public class</span>
@@ -127,47 +129,76 @@ function HeroSection() {
               <div>
                 <span className="ml-4 mr-2 text-pink-500">public</span>
                 <span className="mr-2 text-green-400">ProfileController</span>
-                <span className="text-white">(DeveloperService service) {"{"}</span>
+                <span className="text-white">
+                  (DeveloperService service) {"{"}
+                </span>
               </div>
               <div>
                 <span className="ml-8 mr-2 text-pink-500">this.</span>
-                <span className="mr-2 text-white">piyush = service.getProfile(</span>
+                <span className="mr-2 text-white">
+                  piyush = service.getProfile(
+                </span>
                 <span className="text-amber-300">"Piyush Gupta"</span>
                 <span className="text-white">);</span>
               </div>
-              <div><span className="ml-4 text-white">{"}"}</span></div>
+              <div>
+                <span className="ml-4 text-white">{"}"}</span>
+              </div>
               <div className="mt-2">
                 <span className="ml-4 mr-2 text-pink-500">@GetMapping</span>
                 <span className="mr-2 text-amber-300">("/skills")</span>
               </div>
               <div>
                 <span className="ml-4 mr-2 text-pink-500">public</span>
-                <span className="mr-2 text-white">ResponseEntity&lt;List&lt;String&gt;&gt;</span>
+                <span className="mr-2 text-white">
+                  ResponseEntity&lt;List&lt;String&gt;&gt;
+                </span>
                 <span className="mr-2 text-green-400">getCoreTechStack</span>
                 <span className="text-white">() {"{"}</span>
               </div>
               <div>
                 <span className="ml-8 mr-2 text-pink-500">return</span>
-                <span className="mr-2 text-white">ResponseEntity.ok(List.of(</span>
+                <span className="mr-2 text-white">
+                  ResponseEntity.ok(List.of(
+                </span>
               </div>
               <div>
-                <span className="ml-12 text-amber-300">"Java"</span><span className="text-white">, </span>
-                <span className="text-amber-300">"Spring Boot"</span><span className="text-white">, </span>
-                <span className="text-amber-300">"Microservices"</span><span className="text-white">, </span>
+                <span className="ml-12 text-amber-300">"Java"</span>
+                <span className="text-white">, </span>
+                <span className="text-amber-300">"Spring Boot"</span>
+                <span className="text-white">, </span>
+                <span className="text-amber-300">"Microservices"</span>
+                <span className="text-white">, </span>
               </div>
               <div>
-                <span className="ml-12 text-amber-300">"Node.js"</span><span className="text-white">, </span>
-                <span className="text-amber-300">"React"</span><span className="text-white">, </span>
-                <span className="text-amber-300">"MongoDB"</span><span className="text-white">, </span>
+                <span className="ml-12 text-amber-300">"Kafka"</span>
+                <span className="text-white">, </span>{" "}
+                <span className="text-amber-300">"Redis"</span>
+                <span className="text-white">, </span>
+                <span className="text-amber-300">"Spring AI"</span>
+                <span className="text-white">, </span>
               </div>
               <div>
-                <span className="ml-12 text-amber-300">"Docker"</span><span className="text-white">, </span>
-                <span className="text-amber-300">"Redis"</span><span className="text-white">, </span>
-                <span className="text-amber-300">"AWS"</span>
+                <span className="ml-12 text-amber-300">"Node.js"</span>
+                <span className="text-white">, </span>
+                <span className="text-amber-300">"React"</span>
+                <span className="text-white">, </span>
+                <span className="text-amber-300">"MongoDB"</span>
+                <span className="text-white">, </span>
               </div>
-              <div><span className="ml-8 text-white">));</span></div>
-              <div><span className="ml-4 text-white">{"}"}</span></div>
-              <div><span className="text-white">{"}"}</span></div>
+              <div>
+                <span className="ml-12 text-amber-300">"Docker"</span>
+                <span className="text-white">, </span>
+              </div>
+              <div>
+                <span className="ml-8 text-white">));</span>
+              </div>
+              <div>
+                <span className="ml-4 text-white">{"}"}</span>
+              </div>
+              <div>
+                <span className="text-white">{"}"}</span>
+              </div>
             </code>
           </div>
         </div>

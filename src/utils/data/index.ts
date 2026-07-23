@@ -4,9 +4,10 @@ export const workExperience = [
     title: "Software Developer",
     company: "Tata Consultancy Services (TCS)",
     desc1:
-      " Developed high-performance RESTful APIs using Spring Boot within a microservices ecosystem, boosting system efficiency by 40%.",
+      " Developed and maintained 25+ RESTful APIs within a microservices architecture, delivering scalable, reliable, and high-performance backend services",
     desc2:
-      " Integrated Cloud services and Redis caching solutions to optimise performance and reduce response times by 70%.",
+      "Implemented  Apache Kafka for asynchronous event-driven communication across 10+ Spring Boot microservices with Resilience4j Circuit Breaker for fault-tolerant service interactions.",
+
     className: "md:col-span-2",
     thumbnail: "/exp1.svg",
     duration: "( April 2025 - Ongoing )",
@@ -21,7 +22,7 @@ export const workExperience = [
       "Implemented secure role-based access control for Vendor, User, and Admin dashboards using JWT authentication.",
     className: "md:col-span-2",
     thumbnail: "/exp1.svg",
-    duration: "(Nov 2024 - March 2025 )",
+    duration: "(Nov 2024 - March 2025)",
   },
   {
     id: 3,

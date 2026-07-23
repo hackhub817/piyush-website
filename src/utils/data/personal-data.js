@@ -13,5 +13,4 @@ export const personalData = {
   stackOverflow: "",
   leetcode: "https://leetcode.com/u/CodWin123/",
   devUsername: "",
-  resume: "https://drive.google.com/file/d/133ks43CgM9pZs2qJ94mkD9z_VVS0aP29/view?usp=sharing"
-};
+  resume: "https://drive.google.com/file/d/1dUmhfVme1x5g8XyMb2LFSknBd8fIf6l6/view?usp=drivesdk";

@@ -19,7 +19,7 @@ const extractMetrics = (text) => {
 
 // Guess tech stack based on keywords in description
 const extractTechMatches = (text) => {
-  const allTech = ["Spring Boot", "Redis", "Microservices", "Node.js", "MongoDB", "React", "JWT", "Nextjs", "TypeScript", "Cron"];
+  const allTech = ["Spring Boot", "Kafka", "Redis", "Microservices", "Node.js", "MongoDB", "React", "JWT", "Nextjs", "TypeScript", "Cron"];
   return allTech.filter(tech => text.toLowerCase().includes(tech.toLowerCase()));
 };
 

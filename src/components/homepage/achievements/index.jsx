@@ -7,12 +7,12 @@ function Achievements() {
     {
       id: 1,
       description:
-        "Selected for the Smart India Hackathon 2022 Finals, representing a team of 6 at KLE College, Karnataka.",
+        " LeetCode Knight — Rating 1804, solved 767+ problems, Top 7.59% globally.",
     },
     {
       id: 2,
       description:
-        "Achieved a top rating of 1770 on LeetCode, solving over 600 data structure and algorithmic problems with high accuracy.",
+        "Selected for the Smart India Hackathon 2022 Finals, representing a team of 6 at KLE College, Karnataka.",
     },
     {
       id: 3,

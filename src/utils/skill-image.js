@@ -131,6 +131,18 @@ export const skillsImage = (skill) => {
       return postgresql;
     case "tailwind":
       return tailwind;
+    case "springboot":
+    case "spring boot":
+      return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg";
+    case "spring ai":
+    case "spring security":
+      return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg";
+    case "kafka":
+      return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg";
+    case "redis":
+      return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg";
+    case "stripe":
+      return "https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg";
     case "vitejs":
       return vitejs;
     case "vuetifyjs":

@@ -6,7 +6,7 @@ export const workExperience = [
     desc1:
       " Developed and maintained 25+ RESTful APIs within a microservices architecture, delivering scalable, reliable, and high-performance backend services",
     desc2:
-      "Implemented  Apache Kafka for asynchronous event-driven communication across 10+ Spring Boot microservices with Resilience4j Circuit Breaker for fault-tolerant service interactions.",
+      "Implemented  Apache Kafka for asynchronous event-driven communication across 10+ Spring Boot microservices with Resilience4j Circuit Breaker for fault-tolerant service interactions. Technologies: Java, Spring Boot, Node.js, Microservices, Kafka, Redis.",
 
     className: "md:col-span-2",
     thumbnail: "/exp1.svg",

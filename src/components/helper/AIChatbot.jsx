@@ -70,19 +70,18 @@ EXPERIENCE:
    - Taught 50+ students Data Structures and Algorithms, organized weekly contests, and managed student reports.
 
 TECH SKILLS:
-- Languages: Java, TypeScript, JavaScript, SQL
-- Backend: Spring Boot, Spring AI/RAG, Node.js, Express.js, REST APIs, Microservices, Apache Kafka, Redis, OpenFeign, Resilience4j
-- Frontend: React, Next.js, Tailwind CSS
-- Databases: PostgreSQL, MongoDB, MySQL, Redis
-- DevOps & Testing: Docker, Kubernetes, Jenkins CI/CD, JUnit 5, Mockito, Git, GitHub
+- Languages: Java (8/17/21), SQL, JavaScript
+- Backend & Frameworks: Spring Boot, Node.js, Spring Security, Spring Data JPA, Hibernate, Microservices, REST APIs, Apache Kafka, OpenFeign, Resilience4j, React.js
+- Databases & Caching: PostgreSQL, MySQL, MongoDB, Redis
+- Cloud, DevOps & AI: Docker, Kubernetes, Jenkins, Spring AI, OpenAI, Ollama, RAG, JWT, RBAC
 - DSA: LeetCode Knight, Rating 1804, 767+ problems solved, Top 7.59% globally
 
 PROJECTS:
 1. BuildyAi SaaS Platform — AI-powered SaaS platform enabling users to generate full-stack web applications from natural language prompts using Spring AI and RAG, with JWT/RBAC and Stripe integration.
-2. ReferBiz Referral Platform — Multi-dashboard referral platform for 100+ users across Customer, Admin, and Analytics portals. Live at www.referbiz.in
-3. Real-time Multiplayer Game — Live competitive gaming engine using Socket.io for real-time score tracking and leaderboards. Deployed at deploy-real-time-app.onrender.com
-4. Kyuration (Chrome Extension) — Browser extension for content saving and cloud sync built with TypeScript and React.
-5. BobBuilder Valentine Platform — Dynamic event website generator serving 100+ users, live at love-bird.onrender.com
+2. PostCompass — Free, open-source 3.6 MB native PostgreSQL desktop client (MIT licensed, 130+ downloads in first 3 weeks). Runs Postgres 14–18 locally in one click or connects to any cloud, with spreadsheet table editing, schema-aware SQL, EXPLAIN ANALYZE trees with safe rollback, and OS keychain security. Live at https://www.postcompass.cloud/
+3. College Aur Corporate — Career guidance and placement-preparation platform helping students and fresh graduates with off-campus placement strategies and interview prep. Live at https://collegeaurcorporate.com/
+4. LoveBird Event Platform — Dynamic event website generator serving 100+ users, live at https://love-bird.onrender.com/
+5. Kyuration (Chrome Extension) — Browser extension for content saving and cloud sync built with TypeScript and React.
 
 COMPETITIVE PROGRAMMING & ACHIEVEMENTS:
 - LeetCode Knight: 767+ problems solved, Contest Rating 1804, Top 7.59% globally

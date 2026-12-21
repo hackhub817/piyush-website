@@ -3,7 +3,7 @@ import Navbar from "./components/navbar";
 import HeroSection from "./components/homepage/hero-section";
 import Teams from "./components/homepage/teams";
 import AboutSection from "./components/homepage/about";
-import LeetCode from "./components/homepage/leetcode";
+// import LeetCode from "./components/homepage/leetcode";
 import AIChatbot from "./components/helper/AIChatbot";
 
 const Experiences = React.lazy(() => import("./components/homepage/experieces"));
@@ -11,7 +11,7 @@ const Skills = React.lazy(() => import("./components/homepage/skills"));
 const Projects = React.lazy(() => import("./components/homepage/projects"));
 const Achievements = React.lazy(() => import("./components/homepage/achievements"));
 const Education = React.lazy(() => import("./components/homepage/education"));
-const Gallery = React.lazy(() => import("./components/homepage/gallery"));
+// const Gallery = React.lazy(() => import("./components/homepage/gallery"));
 const ContactSection = React.lazy(() => import("./components/homepage/contact"));
 
 // this is the root file
@@ -25,7 +25,7 @@ export default function App() {
           <HeroSection />
           <Teams />
           <AboutSection />
-          <LeetCode />
+          {/* <LeetCode /> */}
           
           <Suspense fallback={<div className="text-center py-20 text-gray-500">Loading section...</div>}>
             <Experiences />
@@ -33,7 +33,7 @@ export default function App() {
             <Projects />
             <Achievements />
             <Education />
-            <Gallery />
+            {/* <Gallery /> */}
             <ContactSection />
           </Suspense>
         </div>

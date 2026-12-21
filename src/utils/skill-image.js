@@ -104,6 +104,7 @@ export const skillsImage = (skill) => {
     case "nuxt js":
       return nuxtJS;
     case "react":
+    case "react.js":
       return react;
     case "svelte":
       return svelte;
@@ -124,6 +125,7 @@ export const skillsImage = (skill) => {
     case "mongodb":
       return mongoDB;
     case "node js":
+    case "node.js":
       return nodejs;
     case "mysql":
       return mysql;
@@ -136,7 +138,12 @@ export const skillsImage = (skill) => {
       return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg";
     case "spring ai":
     case "spring security":
+    case "spring data jpa":
       return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg";
+    case "hibernate":
+      return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/hibernate/hibernate-original.svg";
+    case "java (8/17/21)":
+      return java;
     case "kafka":
     case "apache kafka":
       return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg";

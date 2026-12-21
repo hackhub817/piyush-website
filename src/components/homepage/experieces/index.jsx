@@ -189,7 +189,7 @@ const Experiences = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#16f2b3]">
-            03 / Engineering Experience
+            02 / Engineering Experience
           </span>
           <h2 className="text-xl sm:text-2xl font-bold text-white mt-1.5">
             Where I&apos;ve built &amp; scaled production systems

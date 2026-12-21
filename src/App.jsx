@@ -1,10 +1,11 @@
 import React, { Suspense } from "react";
 import Navbar from "./components/navbar";
 import HeroSection from "./components/homepage/hero-section";
+import Teams from "./components/homepage/teams";
+import AboutSection from "./components/homepage/about";
 import LeetCode from "./components/homepage/leetcode";
 import AIChatbot from "./components/helper/AIChatbot";
 
-const AboutSection = React.lazy(() => import("./components/homepage/about"));
 const Experiences = React.lazy(() => import("./components/homepage/experieces"));
 const Skills = React.lazy(() => import("./components/homepage/skills"));
 const Projects = React.lazy(() => import("./components/homepage/projects"));
@@ -22,10 +23,11 @@ export default function App() {
         <div className="max-w-7xl w-full mx-auto">
           <Navbar />
           <HeroSection />
+          <Teams />
+          <AboutSection />
           <LeetCode />
           
           <Suspense fallback={<div className="text-center py-20 text-gray-500">Loading section...</div>}>
-            <AboutSection />
             <Experiences />
             <Skills />
             <Projects />

@@ -1,41 +1,44 @@
 export const skillsData = [
   "Java",
-  "Python",
   "Spring Boot",
+  "Spring AI",
   "Kafka",
-  "Microservices",
   "Redis",
-  "Javascript",
-  "Typescript",
+  "Docker",
+  "Kubernetes",
+  "Microservices",
   "Node JS",
   "Express",
-  "MongoDB",
-  "MySQL",
   "React",
   "Next JS",
-  "Tailwind",
+  "Typescript",
+  "PostgreSQL",
+  "MongoDB",
+  "MySQL",
   "Git",
 ];
 
-// Additional categories as specified in original skill mapping
-export const ProgrammingData = ["Java", "Javascript"];
+// Categorized skills
+export const ProgrammingData = ["Java", "TypeScript", "JavaScript", "SQL"];
 export const FrontData = ["React", "Next JS", "Tailwind"];
 export const backData = [
   "Spring Boot",
+  "Spring AI / RAG",
   "Node JS",
-  "Maven",
-  "REST APIs",
+  "Express",
   "Microservices",
   "Apache Kafka",
   "Redis",
-  "Express",
+  "REST APIs",
 ];
-export const DatabaseData = ["MongoDB", "MySQL", "PostgreSQL"];
+export const DatabaseData = ["PostgreSQL", "MongoDB", "MySQL", "Redis"];
 export const ExtraData = [
   "Docker",
   "Kubernetes",
+  "Jenkins",
+  "OpenFeign",
+  "Resilience4j",
+  "JUnit 5 & Mockito",
   "Git",
-  "JWT",
-  "RBAC",
-  "Distributed Systems",
+  "JWT & OAuth 2.0",
 ];

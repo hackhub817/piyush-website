@@ -6,8 +6,7 @@ import { IoLogoGithub, IoMdCall } from "react-icons/io";
 import { MdAlternateEmail, MdSend } from "react-icons/md";
 import { SiLeetcode, SiGeeksforgeeks, SiHackerrank } from "react-icons/si";
 import emailjs from '@emailjs/browser';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-toastify';
 
 function ContactSection() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -64,9 +63,6 @@ function ContactSection() {
   return (
     <div id="contact" className="my-12 lg:my-24 relative text-white max-w-7xl mx-auto px-4 sm:px-6">
 
-      {/* Toast provider */}
-      <ToastContainer theme="dark" position="bottom-right" />
-
       {/* Decorative vertical literal */}
       <div className="hidden lg:flex flex-col items-center absolute top-24 -right-16 opacity-50">
         <span className="bg-[#1a1443] w-fit text-white rotate-90 p-2 px-5 text-xl rounded-md font-bold tracking-widest">
@@ -94,7 +90,7 @@ function ContactSection() {
         {/* Left: Contact Form */}
         <div className="lg:col-span-7 bg-[#0d1224]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl relative">
           <p className="text-gray-300 mb-8 text-sm sm:text-base leading-relaxed">
-            I am always open to discussing product design work, backend architectural challenges, or partnership opportunities. Reach out to me directly below!
+            Open to backend engineering roles, distributed systems architecture discussions, and impactful product collaborations. Feel free to reach out directly below.
           </p>
 
           <form onSubmit={handleSendEmail} className="flex flex-col gap-6">
@@ -139,7 +135,7 @@ function ContactSection() {
               disabled={isSending}
               className="mt-4 w-full sm:w-auto self-start bg-gradient-to-r from-violet-600 to-pink-500 hover:from-violet-500 hover:to-pink-400 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed group"
             >
-              <span>{isSending ? "Dispatching..." : "Send Message"}</span>
+              <span>{isSending ? "Sending..." : "Send Message"}</span>
               {!isSending && <MdSend size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
             </button>
           </form>
@@ -148,24 +144,30 @@ function ContactSection() {
         {/* Right: Explicit Contact Details */}
         <div className="lg:col-span-5 flex flex-col justify-center h-full p-6 sm:p-10 lg:pl-12">
 
-          <h3 className="text-2xl font-bold bg-gradient-to-r from-pink-400 to-violet-400 bg-clip-text text-transparent mb-8">Direct Contact Info</h3>
+          <h3 className="text-2xl font-bold bg-gradient-to-r from-pink-400 to-violet-400 bg-clip-text text-transparent mb-8">Contact Details</h3>
 
           <div className="flex flex-col gap-8">
-            <div className="text-sm md:text-base flex items-center gap-4 group cursor-pointer" onClick={() => window.open(`mailto:${personalData.email}`)}>
+            <a
+              href={`mailto:${personalData.email}`}
+              className="text-sm md:text-base flex items-center gap-4 group no-underline"
+            >
               <div className="w-12 h-12 bg-[#8b98a5]/20 group-hover:bg-violet-600/30 border border-white/10 rounded-full flex items-center justify-center transition-all duration-300">
                 <MdAlternateEmail className="text-gray-300 group-hover:text-violet-400 transition-colors" size={20} />
               </div>
               <span className="text-gray-300 font-medium group-hover:text-white transition-colors">{personalData.email}</span>
-            </div>
+            </a>
 
-            <div className="text-sm md:text-base flex items-center gap-4 group cursor-pointer">
+            <a
+              href={`tel:${personalData.phone.replace(/\s+/g, "")}`}
+              className="text-sm md:text-base flex items-center gap-4 group no-underline"
+            >
               <div className="w-12 h-12 bg-[#8b98a5]/20 group-hover:bg-pink-500/30 border border-white/10 rounded-full flex items-center justify-center transition-all duration-300">
                 <IoMdCall className="text-gray-300 group-hover:text-pink-400 transition-colors" size={20} />
               </div>
               <span className="text-gray-300 font-medium group-hover:text-white transition-colors">{personalData.phone}</span>
-            </div>
+            </a>
 
-            <div className="text-sm md:text-base flex items-center gap-4 group cursor-pointer">
+            <div className="text-sm md:text-base flex items-center gap-4 group">
               <div className="w-12 h-12 bg-[#8b98a5]/20 group-hover:bg-green-500/30 border border-white/10 rounded-full flex items-center justify-center transition-all duration-300">
                 <CiLocationOn className="text-gray-300 group-hover:text-green-400 transition-colors" size={24} />
               </div>
@@ -173,20 +175,21 @@ function ContactSection() {
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-gray-400 mt-12 mb-6 uppercase tracking-wider">Social Connectivity</h3>
+          <h3 className="text-lg font-bold text-gray-400 mt-12 mb-6 uppercase tracking-wider">Connect</h3>
 
           <div className="flex items-center gap-4 flex-wrap">
             {[
-              { icon: <IoLogoGithub size={24} />, link: personalData.github, color: "hover:bg-gray-700" },
-              { icon: <BiLogoLinkedin size={24} />, link: personalData.linkedIn, color: "hover:bg-blue-600" },
-              { icon: <SiLeetcode size={20} />, link: personalData.leetcode, color: "hover:bg-orange-500" },
-              { icon: <SiGeeksforgeeks size={20} />, link: "https://auth.geeksforgeeks.org/user/piyushguptaji123/practice", color: "hover:bg-green-600" },
-              { icon: <SiHackerrank size={20} />, link: "https://www.hackerrank.com/profile/sec_L_piyush", color: "hover:bg-green-500" }
+              { label: "GitHub", icon: <IoLogoGithub size={24} />, link: personalData.github, color: "hover:bg-gray-700" },
+              { label: "LinkedIn", icon: <BiLogoLinkedin size={24} />, link: personalData.linkedIn, color: "hover:bg-blue-600" },
+              { label: "LeetCode", icon: <SiLeetcode size={20} />, link: personalData.leetcode, color: "hover:bg-orange-500" },
+              { label: "GeeksforGeeks", icon: <SiGeeksforgeeks size={20} />, link: "https://auth.geeksforgeeks.org/user/piyushguptaji123/practice", color: "hover:bg-green-600" },
+              { label: "HackerRank", icon: <SiHackerrank size={20} />, link: "https://www.hackerrank.com/profile/sec_L_piyush", color: "hover:bg-green-500" }
             ].map((social, idx) => (
               <a
                 key={idx}
                 target="_blank"
                 rel="noreferrer"
+                aria-label={social.label}
                 href={social.link}
                 className={`w-12 h-12 bg-[#8b98a5]/20 border border-white/10 rounded-full flex items-center justify-center text-gray-300 ${social.color} hover:text-white transition-all duration-300 shadow-md transform hover:-translate-y-1 hover:shadow-xl`}
               >

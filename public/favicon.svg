@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1224" />
+      <stop offset="100%" stop-color="#1a1443" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16f2b3" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="pGrad" x1="19" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16f2b3" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="3" />
+
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M19 14H35.5A10.5 10.5 0 0 1 35.5 35H26.5V50H19V14ZM26.5 20.5V28.5H35.5A4 4 0 0 0 35.5 20.5H26.5Z"
+    fill="url(#pGrad)"
+  />
+</svg>

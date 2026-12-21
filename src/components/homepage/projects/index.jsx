@@ -37,9 +37,9 @@ const projects = [
 
   {
     id: 2,
-    title: "BobBuilder Valentine Platform",
+    title: "LoveBird Event Platform",
     description:
-      "High-traffic dynamic website generator for customized event sites. Automated template injection serving 100+ concurrent generating users.",
+      "Dynamic web builder for personalized event sites, powered by automated template rendering for 100+ active users.",
     tags: ["Automation", "Templating", "Scale"],
     metrics: [{ icon: <FaServer />, label: "Users", value: "100+ Reg" }],
     githubLink: "",
@@ -51,7 +51,7 @@ const projects = [
     id: 3,
     title: "ReferBiz Referral Platform",
     description:
-      "Multi-dashboard referral system handling real-time payments and vendor notifications. Architected for concurrent WebSocket traffic.",
+      "Role-based referral platform across Customer, Admin, and Analytics portals with REST APIs, JWT, Google OAuth 2.0, and payment API integrations.",
     tags: ["Microservices", "Real-Time", "FinTech"],
     metrics: [
       { icon: <FaBolt />, label: "Real-time Sync", value: "< 50ms" },
@@ -73,7 +73,7 @@ const projects = [
     id: 4,
     title: "Real-Time Multiplayer Game",
     description:
-      "Live competitive gaming engine using Socket.io. Features low-latency score tracking and global live leaderboards pushed instantly to all clients.",
+      "Competitive real-time multiplayer platform built with Socket.io, delivering low-latency state sync and live global leaderboards.",
     tags: ["Sockets", "Gaming", "Redis"],
     metrics: [{ icon: <FaBolt />, label: "Latency", value: "Real-Time" }],
     githubLink: "#",
@@ -85,7 +85,7 @@ const projects = [
     id: 5,
     title: "Kyuration (Chrome Extension)",
     description:
-      "Browser extension for content saving and cloud sync. Built memory-efficient background scripts to capture cross-origin media.",
+      "TypeScript & React browser extension for saving web content with cloud sync and lightweight background capture scripts.",
     tags: ["TypeScript", "Storage", "Extension"],
     metrics: [],
     githubLink: "#",
@@ -130,7 +130,7 @@ const Projects = () => {
                 {/* Header Row: Title + Links */}
                 <div className="flex justify-between items-start gap-4">
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-pink-400 to-violet-400 bg-clip-text text-transparent">
+                    <h3 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-pink-400 to-violet-400 bg-clip-text text-transparent">
                       {project.title}
                     </h3>
                     {/* Architecture Tags */}
@@ -147,30 +147,39 @@ const Projects = () => {
                   </div>
 
                   {/* Action Links */}
-                  <div className="flex gap-3 bg-white/5 border border-white/10 p-2 rounded-xl">
-                    {project.githubLink && (
-                      <a
-                        href={project.githubLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-gray-400 hover:text-white transition-colors p-1"
-                        title="View Source"
-                      >
-                        <FaGithub size={20} />
-                      </a>
-                    )}
-                    {project.liveDemoLink && (
-                      <a
-                        href={project.liveDemoLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-pink-400 hover:text-pink-300 transition-colors p-1"
-                        title="Live Deployment"
-                      >
-                        <FaExternalLinkAlt size={18} />
-                      </a>
-                    )}
-                  </div>
+                  {((project.githubLink && project.githubLink !== "#") ||
+                    (project.liveDemoLink && project.liveDemoLink !== "#")) ? (
+                    <div className="flex gap-3 bg-white/5 border border-white/10 p-2 rounded-xl">
+                      {project.githubLink && project.githubLink !== "#" && (
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${project.title} source code`}
+                          className="text-gray-400 hover:text-white transition-colors p-1"
+                          title="View Source"
+                        >
+                          <FaGithub size={20} />
+                        </a>
+                      )}
+                      {project.liveDemoLink && project.liveDemoLink !== "#" && (
+                        <a
+                          href={project.liveDemoLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${project.title} live demo`}
+                          className="text-pink-400 hover:text-pink-300 transition-colors p-1"
+                          title="Live Deployment"
+                        >
+                          <FaExternalLinkAlt size={18} />
+                        </a>
+                      )}
+                    </div>
+                  ) : (
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 bg-white/5 border border-white/10 px-2.5 py-1.5 rounded-lg whitespace-nowrap">
+                      Private Repo
+                    </span>
+                  )}
                 </div>
 
                 {/* Description */}
@@ -211,23 +220,32 @@ const Projects = () => {
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-2 items-center">
-                    {project.technologies.map((tech, i) => (
-                      <div
-                        key={i}
-                        className="group/tech relative flex items-center justify-center h-8 w-8 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
-                      >
-                        <img
-                          loading="lazy"
-                          src={skillsImage(tech) || "/default-image.png"}
-                          alt={tech}
-                          className="w-5 h-5 object-contain"
-                        />
-                        {/* Tooltip */}
-                        <span className="absolute -top-8 bg-black border border-white/10 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover/tech:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                          {tech}
-                        </span>
-                      </div>
-                    ))}
+                    {project.technologies.map((tech, i) => {
+                      const iconSrc = skillsImage(tech);
+                      return (
+                        <div
+                          key={i}
+                          className="group/tech relative flex items-center justify-center h-8 w-8 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+                        >
+                          {iconSrc ? (
+                            <img
+                              loading="lazy"
+                              src={iconSrc}
+                              alt={tech}
+                              className="w-5 h-5 object-contain"
+                            />
+                          ) : (
+                            <span className="text-[10px] font-bold text-gray-300">
+                              {tech.slice(0, 2).toUpperCase()}
+                            </span>
+                          )}
+                          {/* Tooltip */}
+                          <span className="absolute -top-8 bg-black border border-white/10 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover/tech:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                            {tech}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

@@ -36,7 +36,7 @@ function Skills() {
       </div>
 
       <div className="flex flex-col md:flex-row">
-        <div className="flex items-center text-gray-400 font-bold text-xl md:text-2xl px-4 mb-4 md:mb-0">
+        <div className="flex items-center text-gray-400 font-bold text-base md:text-lg px-4 mb-4 md:mb-0 md:w-44 md:shrink-0">
           Languages
         </div>
         <div className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 px-4">
@@ -51,8 +51,8 @@ function Skills() {
                     <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
                   </div>
                 </div>
-                <div className="flex flex-col items-center justify-center gap-3 p-4">
-                  <p className="text-white text-xs sm:text-sm md:text-base">
+                <div className="flex flex-col items-center justify-center gap-2 p-3">
+                  <p className="text-white text-xs sm:text-sm">
                     {skill}
                   </p>
                 </div>
@@ -70,7 +70,7 @@ function Skills() {
         { title: "Additional", data: ExtraData },
       ].map((category) => (
         <div key={category.title} className="flex flex-col md:flex-row mt-8">
-          <div className="flex items-center text-gray-400 font-bold text-xl md:text-2xl text-center px-4 mb-4 md:mb-0">
+          <div className="flex items-center text-gray-400 font-bold text-base md:text-lg px-4 mb-4 md:mb-0 md:w-44 md:shrink-0">
             {category.title}
           </div>
           <div className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 px-4">
@@ -127,7 +127,7 @@ function Skills() {
                       className="h-full w-auto rounded-lg"
                     />
                   </div>
-                  <p className="text-white text-xs sm:text-sm md:text-lg">
+                  <p className="text-white text-xs sm:text-sm">
                     {skill}
                   </p>
                 </div>
@@ -167,7 +167,7 @@ function Skills() {
                       className="h-full w-auto rounded-lg"
                     />
                   </div>
-                  <p className="text-white text-xs sm:text-sm md:text-lg">
+                  <p className="text-white text-xs sm:text-sm">
                     {skill}
                   </p>
                 </div>

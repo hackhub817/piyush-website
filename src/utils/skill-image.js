@@ -138,7 +138,14 @@ export const skillsImage = (skill) => {
     case "spring security":
       return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg";
     case "kafka":
+    case "apache kafka":
       return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg";
+    case "kubernetes":
+      return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg";
+    case "jenkins":
+      return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg";
+    case "microservices":
+      return docker;
     case "redis":
       return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg";
     case "stripe":

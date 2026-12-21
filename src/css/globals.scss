@@ -3,7 +3,13 @@
 @tailwind utilities;
 
 html {
-  font-size: 17px; /* Easily scales up the entire application proportionally */
+  font-size: 14px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
 }
 
 :root {
@@ -18,7 +24,7 @@ html {
 
 body {
   color: rgb(var(--foreground-rgb));
-  background-color: #0d1224;
+  background-color: #141c36;
 }
 
 #sticky-card-1 {
@@ -44,5 +50,20 @@ body {
 @layer utilities {
   .heading {
     @apply font-bold text-4xl md:text-5xl text-center;
+  }
+
+  .animate-exp-enter {
+    animation: expFadeIn 0.28s ease-out both;
+  }
+}
+
+@keyframes expFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

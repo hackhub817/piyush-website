@@ -3,7 +3,7 @@ export const personalData = {
   profile: "", // Leave blank or add a URL to your professional headshot
   designation: "Software Engineer",
   description:
-    "I am a Software Engineer currently working at Tata Consultancy Services with a strong focus on Backend Development. I specialize in designing and deploying scalable REST APIs, microservices architecture using Spring Boot, and handling complex database optimizations. Alongside Java, I am highly proficient in the MERN stack (Node.js, Express, React, MongoDB) and have hands-on experience building high-throughput applications, leveraging Redis caching, and maintaining secure JWT-based access controls. Having solved over 600 algorithmic problems on LeetCode, I am deeply passionate about writing optimized, scalable code.",
+    "Software Engineer with 2.5+ years of experience building scalable backend systems and microservices using Java, Spring Boot, and Node.js. Skilled in Kafka, Redis, Docker, Kubernetes, and Spring AI/RAG, with expertise in high-performance and AI-powered applications.",
   email: "piyushguptaji123@gmail.com",
   phone: "+91 8174075872",
   address: "Sector 58, Noida",

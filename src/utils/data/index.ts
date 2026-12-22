@@ -1,72 +1,134 @@
 export const workExperience = [
   {
     id: 1,
-    title: "Software Developer",
-    company: "Tata Consultancy Services (TCS)",
-    desc1:
-      " Developed and maintained 25+ RESTful APIs within a microservices architecture, delivering scalable, reliable, and high-performance backend services",
-    desc2:
-      "Implemented  Apache Kafka for asynchronous event-driven communication across 10+ Spring Boot microservices with Resilience4j Circuit Breaker for fault-tolerant service interactions. Technologies: Java, Spring Boot, Node.js, Microservices, Kafka, Redis.",
-
-    className: "md:col-span-2",
-    thumbnail: "/exp1.svg",
-    duration: "( April 2025 - Ongoing )",
+    title: "Software Engineer",
+    company: "Tata Consultancy Services (Project: GeM)",
+    shortName: "TCS (GeM)",
+    duration: "Apr 2025 – Present",
+    current: true,
+    context: "Enterprise B2G Procurement • Microservices & Event-Driven Architecture",
+    highlights: [
+      { label: "Portal Scale", value: "2.5M+ Sellers" },
+      { label: "Kafka Latency Cut", value: "50% Faster" },
+      { label: "Redis Config Cut", value: "40% Faster" },
+      { label: "Fault Tolerance", value: "10+ Services" },
+    ],
+    points: [
+      "Develop Java and Spring Boot microservices for Government e-Marketplace (GeM), India’s B2G procurement portal (2.5M+ sellers, 160K+ buyers, INR 5L+ Cr GMV).",
+      "Own REST APIs for seller-validation assessor onboarding, covering manager-initiated requests, self-registration, admin approvals, and manager-approved contact updates.",
+      "Built an end-to-end onboarding and payment workflow linking seller fee verification to assessor approvals, with handling for failed and delayed payments.",
+      "Reduced API latency by 50% by moving seller fee payment processing to Kafka event consumption, with idempotency checks to prevent duplicate payments on retries.",
+      "Cut onboarding API latency by 40% by integrating a dynamic configuration service with Redis caching and update-triggered refresh.",
+      "Delivered service-wide multilingual (i18n) support through a centralized localization service, using synchronized refresh to prevent Redis cache stampedes under high load.",
+      "Improved fault tolerance across 10+ microservices using OpenFeign and Resilience4j circuit breakers, backed by JUnit 5, Mockito, and Jenkins CI/CD pipelines.",
+    ],
+    techStack: [
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "Redis",
+      "OpenFeign",
+      "Resilience4j",
+      "JUnit 5",
+      "Mockito",
+      "Jenkins CI/CD",
+    ],
   },
   {
     id: 2,
-    title: "Full Stack developer Intern",
-    company: "DiamondOre Pvt Ltd (Doclabz)",
-    desc1:
-      "Designed and deployed a referral-based e-commerce platform using Node.js and MongoDB, supporting 100+ active users.",
-    desc2:
-      "Implemented secure role-based access control for Vendor, User, and Admin dashboards using JWT authentication.",
-    className: "md:col-span-2",
-    thumbnail: "/exp1.svg",
-    duration: "(Nov 2024 - March 2025)",
+    title: "Full Stack Developer",
+    company: "DiamondOre",
+    shortName: "DiamondOre",
+    duration: "Nov 2024 – Apr 2025",
+    current: false,
+    context: "Product Engineering • Multi-Role Portals & Real-Time Ordering",
+    highlights: [
+      { label: "Platform Scale", value: "100+ Users" },
+      { label: "Access Control", value: "3 RBAC Portals" },
+      { label: "Concurrency", value: "Atomic Inventory" },
+    ],
+    points: [
+      "Engineered ReferBiz, a referral platform for 100+ users across 3 RBAC portals (Customer, Admin, Analytics) via REST APIs, MongoDB, JWT, Google OAuth 2.0, and payment APIs.",
+      "Built a QR-based office cafe ordering app with React, Node.js, Express, and MongoDB, supporting concurrent multi-user orders, atomic inventory tracking, and team-engagement games.",
+    ],
+    techStack: [
+      "Node.js",
+      "Express",
+      "React",
+      "MongoDB",
+      "JWT",
+      "Google OAuth 2.0",
+      "Payment APIs",
+    ],
   },
   {
     id: 3,
     title: "Full Stack Developer (Freelancing)",
     company: "Kuberanix",
-    desc1:
-      "I have created a Chrome extension that captures screenshots of URLs and generates a report by analyzing the website using OpenAI.",
-    desc2:
-      " I am also working on the frontend part of product named Kyurations using nextjs and tsx and working in a monorepo  ",
-    className: "md:col-span-2",
-    thumbnail: "/exp1.svg",
-    duration: "",
+    shortName: "Kuberanix",
+    duration: "Freelancing",
+    current: false,
+    context: "Contract Engineering • Browser Extension & Monorepo Frontend",
+    highlights: [
+      { label: "AI Integration", value: "OpenAI Reports" },
+      { label: "Architecture", value: "Monorepo" },
+    ],
+    points: [
+      "Built a Chrome extension that captures webpage screenshots and generates AI-powered analysis reports using OpenAI.",
+      "Developed frontend modules for Kyurations using Next.js and TypeScript inside a multi-package monorepo.",
+    ],
+    techStack: ["Next.js", "TypeScript", "React", "OpenAI API", "Chrome Extension"],
   },
   {
     id: 4,
-    title: "Software developer Intern",
+    title: "Software Development Intern",
     company: "AKS IT Services",
-    desc1:
-      "Built cron-scheduled backend automation to generate and export monthly reports from large datasets.",
-    desc2:
-      "Created backend services for a compliance management system using Spring Boot with strong validation logic",
-    className: "md:col-span-2",
-    thumbnail: "/exp1.svg",
-    duration: "(Mar 2024 - Aug 2024 )",
+    shortName: "AKS IT Services",
+    duration: "Mar 2024 – Aug 2024",
+    current: false,
+    context: "Backend Engineering • Scheduled Reporting & Compliance APIs",
+    highlights: [
+      { label: "Batch Querying", value: "10,000+ Records" },
+      { label: "Automation", value: "Cron PDF & Email" },
+    ],
+    points: [
+      "Developed Spring Boot backend services featuring a cron-scheduled job querying 10,000+ database records for PDF reports and periodic email dispatches, API validation and error handling, bug fixes, and official website updates.",
+    ],
+    techStack: ["Java", "Spring Boot", "Cron Scheduler", "REST APIs", "PDF Reports"],
   },
   {
     id: 5,
     title: "Teaching Assistant",
-    company: "KIET GROUP OF INSTITUTIONS",
-    desc1:
-      " Taught 50+ students in Data Structures and Algorithms organized by CCIP, offering mentorship, problem-solving, and error resolution",
-    desc2:
-      " Organized weekly contests, managed student reports, and assisted with error resolution.",
-    className: "md:col-span-2", // change to md:col-span-2
-    thumbnail: "/exp3.svg",
-    duration: "(Oct 2023 - Mar 2024)",
+    company: "KIET Group of Institutions",
+    shortName: "KIET (CCIP)",
+    duration: "Oct 2023 – Mar 2024",
+    current: false,
+    context: "DSA Mentorship • Competitive Programming & Weekly Contests",
+    highlights: [
+      { label: "Mentored", value: "50+ Students" },
+      { label: "Cadence", value: "Weekly Contests" },
+    ],
+    points: [
+      "Mentored 50+ students in Data Structures and Algorithms under CCIP, focusing on problem-solving and debugging.",
+      "Organized weekly coding contests, evaluated student progress reports, and resolved technical blockers.",
+    ],
+    techStack: ["Java", "Data Structures", "Algorithms", "Competitive Coding"],
   },
   {
     id: 6,
     title: "KTS Core Member",
-    desc1:
-      "As a MYCIN Core Member, organized a 3-day WEB BootCamp attended by 250+ individuals, while overseeing a team of 15+ student developers, cultivating leadership and teamwork skills",
-    className: "md:col-span-2", // change to md:col-span-2
-    thumbnail: "/exp2.svg",
-    duration: "(Jan 2023 - July 2024)",
+    company: "KIET Group of Institutions (MYCIN)",
+    shortName: "KTS / MYCIN",
+    duration: "Jan 2023 – Jul 2024",
+    current: false,
+    context: "Technical Leadership • Developer Bootcamps & Team Execution",
+    highlights: [
+      { label: "Attendance", value: "250+ Attendees" },
+      { label: "Team Size", value: "15+ Developers" },
+    ],
+    points: [
+      "Organized a 3-day Web Development Bootcamp attended by 250+ participants while overseeing a team of 15+ student developers.",
+    ],
+    techStack: ["Team Leadership", "Web Development", "Bootcamp Mentorship"],
   },
 ];

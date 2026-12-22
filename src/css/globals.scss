@@ -3,46 +3,68 @@
 @tailwind utilities;
 
 html {
-  font-size: 17px; /* Easily scales up the entire application proportionally */
+  font-size: 14px;
+  scroll-behavior: smooth;
 }
 
-:root {
-  --foreground-rgb: rgb(211, 216, 232);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
+@media (min-width: 1024px) {
+  html {
+    font-size: 15px;
   }
 }
 
+:root {
+  --foreground-rgb: 9, 9, 11;
+}
+
 body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
   color: rgb(var(--foreground-rgb));
-  background-color: #0d1224;
+  background-color: #fafafa;
+  background-image:
+    radial-gradient(
+      ellipse 80% 42% at 50% -5%,
+      rgba(5, 150, 105, 0.07),
+      rgba(16, 185, 129, 0.025) 48%,
+      transparent 78%
+    ),
+    radial-gradient(rgba(9, 9, 11, 0.075) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-#sticky-card-1 {
-  --index: 1;
+::selection {
+  background-color: rgba(5, 150, 105, 0.16);
+  color: #065f46;
 }
 
-#sticky-card-2 {
-  --index: 2;
+h1,
+h2,
+h3 {
+  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: #09090b;
 }
 
-#sticky-card-3 {
-  --index: 3;
-}
-
-#sticky-card-4 {
-  --index: 4;
-}
-
-.sticky-card {
-  // padding-top: calc(var(--index) * 2.5rem);
-  top: calc(var(--index) * 4rem);
-}
 @layer utilities {
   .heading {
     @apply font-bold text-4xl md:text-5xl text-center;
+  }
+
+  .animate-exp-enter {
+    animation: expFadeIn 0.28s ease-out both;
+  }
+}
+
+@keyframes expFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

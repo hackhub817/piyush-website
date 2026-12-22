@@ -2,8 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { personalData } from "@/utils/data/personal-data";
-import { SiLeetcode, SiGithub } from "react-icons/si";
-import { FaCodeBranch, FaStar, FaTrophy, FaMedal, FaChartLine, FaTags, FaFire, FaSpinner } from "react-icons/fa";
+import { SiLeetcode, SiGithub, SiGeeksforgeeks, SiHackerrank } from "react-icons/si";
+import {
+  FaCodeBranch,
+  FaStar,
+  FaTrophy,
+  FaMedal,
+  FaChartLine,
+  FaFire,
+} from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 
 const getUsername = (url) => {
   if (!url) return "";
@@ -13,7 +21,6 @@ const getUsername = (url) => {
 const githubUser = getUsername(personalData.github) || "hackhub817";
 const leetcodeUser = getUsername(personalData.leetcode) || "CodWin123";
 
-// Skeleton shimmer block
 const Skeleton = ({ className = "" }) => (
   <div className={`animate-pulse bg-white/5 rounded-xl ${className}`} />
 );
@@ -23,276 +30,447 @@ const getBadgeUrl = (url) => {
   return url.startsWith("/") ? `https://leetcode.com${url}` : url;
 };
 
+const FALLBACK_CONTEST_POINTS = [
+  { rating: 1518 },
+  { rating: 1572 },
+  { rating: 1624 },
+  { rating: 1605 },
+  { rating: 1678 },
+  { rating: 1726 },
+  { rating: 1774 },
+  { rating: 1804 },
+];
+
+const fetchJsonWithTimeout = async (url, timeoutMs = 9000) => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+};
+
 const CodingProfiles = () => {
   const [lcStats, setLcStats] = useState(null);
   const [lcContest, setLcContest] = useState(null);
   const [lcBadges, setLcBadges] = useState(null);
-  const [lcSkills, setLcSkills] = useState(null);
   const [github, setGithub] = useState(null);
+  const [streakError, setStreakError] = useState(false);
 
   useEffect(() => {
-    // ── LeetCode: solved counts
-    fetch(`https://alfa-leetcode-api.onrender.com/${leetcodeUser}/solved`)
-      .then(r => r.json())
-      .then(d => {
+    let active = true;
+
+    fetchJsonWithTimeout(`https://alfa-leetcode-api.onrender.com/${leetcodeUser}/solved`)
+      .then((d) => {
+        if (!active) return;
         if (d?.solvedProblem !== undefined) {
           setLcStats({
             totalSolved: d.solvedProblem,
             easySolved: d.easySolved,
             mediumSolved: d.mediumSolved,
             hardSolved: d.hardSolved,
-            totalEasy: 838,
-            totalMedium: 1753,
-            totalHard: 749,
           });
+        } else {
+          setLcStats({ totalSolved: "767+" });
         }
-      }).catch(() => null);
+      })
+      .catch(() => {
+        if (active) setLcStats({ totalSolved: "767+" });
+      });
 
-    // ── LeetCode: contest rating + history
-    fetch(`https://alfa-leetcode-api.onrender.com/${leetcodeUser}/contest`)
-      .then(r => r.json())
-      .then(d => { if (d?.contestRating) setLcContest(d); })
-      .catch(() => null);
-
-    // ── LeetCode: badges (real icon URLs from API)
-    fetch(`https://alfa-leetcode-api.onrender.com/${leetcodeUser}/badges`)
-      .then(r => r.json())
-      .then(d => { if (d?.badges) setLcBadges(d); })
-      .catch(() => null);
-
-    // ── LeetCode: top topics
-    fetch(`https://alfa-leetcode-api.onrender.com/skillStats/${leetcodeUser}`)
-      .then(r => r.json())
-      .then(d => {
-        const counts = d?.data?.matchedUser?.tagProblemCounts;
-        if (counts) {
-          const all = [...(counts.advanced || []), ...(counts.intermediate || []), ...(counts.fundamental || [])];
-          all.sort((a, b) => b.problemsSolved - a.problemsSolved);
-          setLcSkills(all.slice(0, 6));
+    fetchJsonWithTimeout(`https://alfa-leetcode-api.onrender.com/${leetcodeUser}/contest`)
+      .then((d) => {
+        if (!active) return;
+        if (d?.contestRating) {
+          setLcContest(d);
+        } else {
+          setLcContest({ contestRating: 1804, contestParticipation: [] });
         }
-      }).catch(() => null);
+      })
+      .catch(() => {
+        if (active) setLcContest({ contestRating: 1804, contestParticipation: [] });
+      });
 
-    // ── GitHub: profile
-    fetch(`https://api.github.com/users/${githubUser}`)
-      .then(r => r.json())
-      .then(d => { if (d?.login) setGithub(d); })
-      .catch(() => null);
+    fetchJsonWithTimeout(`https://alfa-leetcode-api.onrender.com/${leetcodeUser}/badges`)
+      .then((d) => {
+        if (!active) return;
+        setLcBadges(d?.badges ? d : { badges: [], badgesCount: 0 });
+      })
+      .catch(() => {
+        if (active) setLcBadges({ badges: [], badgesCount: 0 });
+      });
+
+    fetchJsonWithTimeout(`https://api.github.com/users/${githubUser}`)
+      .then((d) => {
+        if (!active) return;
+        if (d?.login) {
+          setGithub(d);
+        } else {
+          setGithub({ login: githubUser, unavailable: true });
+        }
+      })
+      .catch(() => {
+        if (active) setGithub({ login: githubUser, unavailable: true });
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  // ── Contest Rating Sparkline
   const renderTrendGraph = () => {
-    const data = lcContest?.contestParticipation;
-    if (!data?.length) return null;
-    const ratings = data.map(d => d.rating);
-    const minR = Math.min(...ratings), maxR = Math.max(...ratings), range = maxR - minR || 1;
-    const W = 300, H = 55;
-    const pts = data.map((d, i) =>
-      `${(i / (data.length - 1)) * W},${H - ((d.rating - minR) / range) * H}`
-    ).join(" ");
+    const raw = lcContest?.contestParticipation;
+    const attended = Array.isArray(raw)
+      ? raw.filter((d) => d?.rating && (d.attended === undefined || d.attended))
+      : [];
+    const isLive = attended.length >= 2;
+    const data = isLive ? attended : FALLBACK_CONTEST_POINTS;
+
+    const ratings = data.map((d) => d.rating);
+    const minR = Math.min(...ratings);
+    const maxR = Math.max(...ratings);
+    const range = maxR - minR || 1;
+    const W = 320;
+    const H = 68;
+    const padY = 8;
+    const usableH = H - padY * 2;
+
+    const coords = data.map((d, i) => {
+      const x = (i / Math.max(1, data.length - 1)) * W;
+      const y = padY + (usableH - ((d.rating - minR) / range) * usableH);
+      return { x, y };
+    });
+
+    const linePts = coords.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    const areaPath = `M 0,${H} L ${coords
+      .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+      .join(" L ")} L ${W},${H} Z`;
+    const lastPt = coords[coords.length - 1];
 
     return (
-      <div className="bg-black/30 border border-white/5 p-4 rounded-xl">
-        <div className="flex justify-between items-center mb-1">
-          <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-            <FaChartLine className="text-blue-400" /> Rating Trend
-          </h4>
-          <span className="text-blue-400 text-xs font-bold bg-blue-500/10 px-2 py-0.5 rounded">
-            Peak: {Math.round(maxR)}
+      <div className="bg-black/25 border border-white/5 px-3.5 py-3 rounded-xl flex-1 flex flex-col justify-between">
+        <div className="flex justify-between items-center mb-2">
+          <span className="text-[11px] font-semibold text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
+            <FaChartLine className="text-amber-400" size={11} />
+            Contest Rating Trend
+            <span className="text-[9px] font-normal text-gray-500 normal-case">
+              ({isLive ? "Live" : "Snapshot"})
+            </span>
+          </span>
+          <span className="text-amber-300 text-[11px] font-semibold bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md">
+            Peak {Math.round(maxR)}
           </span>
         </div>
-        <div className="flex justify-between text-[10px] text-gray-500 mb-1">
-          <span>{Math.round(minR)}</span><span>{Math.round(maxR)}</span>
-        </div>
-        <div className="w-full h-[55px]">
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-full" preserveAspectRatio="none">
-            <polyline fill="none" stroke="rgba(59,130,246,0.3)" strokeWidth="8"
-              strokeLinecap="round" strokeLinejoin="round" points={pts}
-              style={{ filter: "blur(4px)" }} />
-            <polyline fill="none" stroke="#3b82f6" strokeWidth="2.5"
-              strokeLinecap="round" strokeLinejoin="round" points={pts} />
+
+        <div className="w-full h-[68px]">
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            className="w-full h-full overflow-visible"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="lcRatingArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+
+            {/* Subtle horizontal gridlines */}
+            <line x1="0" y1={padY} x2={W} y2={padY} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+            <line x1="0" y1={H / 2} x2={W} y2={H / 2} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+            <line x1="0" y1={H - padY} x2={W} y2={H - padY} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+
+            {/* Area fill */}
+            <path d={areaPath} fill="url(#lcRatingArea)" />
+
+            {/* Soft glow + crisp curve */}
+            <polyline
+              fill="none"
+              stroke="rgba(245,158,11,0.3)"
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              points={linePts}
+            />
+            <polyline
+              fill="none"
+              stroke="#f59e0b"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              points={linePts}
+            />
+
+            {/* Latest rating dot */}
+            {lastPt && (
+              <circle
+                cx={lastPt.x}
+                cy={lastPt.y}
+                r="3.5"
+                fill="#fbbf24"
+                stroke="#0d1224"
+                strokeWidth="1.5"
+              />
+            )}
           </svg>
+        </div>
+
+        <div className="flex justify-between text-[10px] text-gray-500 mt-1.5 font-mono">
+          <span>Min {Math.round(minR)}</span>
+          <span>Current {Math.round(ratings[ratings.length - 1])}</span>
         </div>
       </div>
     );
   };
 
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6 relative z-10">
-      <div className="max-w-7xl mx-auto">
-
-        <div className="flex justify-center my-8 lg:py-8">
-          <div className="flex items-center">
-            <span className="w-12 md:w-24 h-[2px] bg-[#1a1443]"></span>
-            <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl md:text-2xl rounded-md font-bold uppercase tracking-wide shadow-lg">
-              Coding Profiles
-            </span>
-            <span className="w-12 md:w-24 h-[2px] bg-[#1a1443]"></span>
-          </div>
+    <section
+      id="coding-profiles"
+      className="py-10 lg:py-14 px-4 sm:px-6 relative z-10 max-w-7xl mx-auto"
+    >
+      {/* Clean Editorial Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#16f2b3]">
+            02 / Coding Profiles
+          </span>
+          <h2 className="text-xl sm:text-2xl font-bold text-white mt-1.5">
+            Problem Solving &amp; Open Source
+          </h2>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-12 mt-12">
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="https://auth.geeksforgeeks.org/user/piyushguptaji123/practice"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 hover:border-emerald-400/40 text-xs font-medium text-gray-300 hover:text-emerald-300 transition-colors no-underline"
+          >
+            <SiGeeksforgeeks size={13} />
+            <span>GeeksforGeeks</span>
+            <FiArrowUpRight size={12} />
+          </a>
+          <a
+            href="https://www.hackerrank.com/profile/sec_L_piyush"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 hover:border-green-400/40 text-xs font-medium text-gray-300 hover:text-green-300 transition-colors no-underline"
+          >
+            <SiHackerrank size={13} />
+            <span>HackerRank</span>
+            <FiArrowUpRight size={12} />
+          </a>
+        </div>
+      </div>
 
-          {/* ── LEETCODE ────────────────────────────────────── */}
-          <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-3xl blur opacity-20 group-hover:opacity-40 transition duration-500" />
-            <div className="relative h-full bg-[#0d1224]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 hover:border-yellow-500/50 transition-all duration-500 shadow-2xl flex flex-col gap-5">
-
-              {/* Header */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl shadow-lg ring-1 ring-white/20">
-                    <SiLeetcode className="w-8 h-8 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white">LeetCode</h3>
-                    <p className="text-yellow-500/70 text-xs mt-0.5">@{leetcodeUser}</p>
-                  </div>
+      {/* Compact 2-Column Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {/* ── LEETCODE ──────────────────────────────────────── */}
+        <div className="rounded-2xl border border-white/10 bg-[#0d1224]/80 backdrop-blur-xl p-5 hover:border-amber-500/40 transition-colors duration-300 shadow-lg flex flex-col gap-4">
+          {/* Header */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+                <SiLeetcode className="w-5 h-5 text-amber-400" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-base font-bold text-white">LeetCode</h3>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">
+                    Knight &bull; Top 7.59%
+                  </span>
                 </div>
-                <a href={personalData.leetcode} target="_blank" rel="noreferrer"
-                  className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white text-xs font-semibold hover:bg-yellow-500 hover:border-yellow-500 transition-all">
-                  Profile →
-                </a>
+                <p className="text-xs text-gray-400">@{leetcodeUser}</p>
+              </div>
+            </div>
+
+            <a
+              href={personalData.leetcode}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-200 text-xs font-medium hover:bg-amber-500/20 hover:border-amber-500/40 transition-colors no-underline"
+            >
+              <span>Profile</span>
+              <FiArrowUpRight size={13} />
+            </a>
+          </div>
+
+          {/* Compact Stats */}
+          {!lcStats || !lcContest ? (
+            <div className="grid grid-cols-2 gap-3">
+              <Skeleton className="h-16" />
+              <Skeleton className="h-16" />
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-3">
+                <p className="text-[10px] uppercase tracking-wider text-gray-400">
+                  Solved
+                </p>
+                <p className="text-2xl font-extrabold text-amber-400 mt-0.5">
+                  {lcStats.totalSolved}
+                </p>
               </div>
 
-              {/* Solved + Rating */}
-              {!lcStats || !lcContest ? (
-                <div className="grid grid-cols-2 gap-4">
-                  <Skeleton className="h-24" />
-                  <Skeleton className="h-24" />
-                </div>
-              ) : (
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white/5 border border-white/5 rounded-2xl p-5 flex flex-col justify-center items-center">
-                    <h4 className="text-4xl font-black bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
-                      {lcStats.totalSolved}
-                    </h4>
-                    <p className="text-gray-400 text-[10px] uppercase tracking-widest text-center mt-1">
-                      Questions Solved
-                    </p>
-                  </div>
-                  <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-2xl p-5 flex flex-col justify-center items-center shadow-inner">
-                    <h4 className="text-4xl font-black text-white flex items-center gap-2">
-                      <FaTrophy className="text-yellow-500 w-6 h-6" />
-                      {Math.round(lcContest.contestRating)}
-                    </h4>
-                    <p className="text-yellow-500/80 text-[10px] uppercase font-bold tracking-widest mt-1">
-                      Contest Rating
-                    </p>
-                  </div>
-                </div>
-              )}
+              <div className="bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-3">
+                <p className="text-[10px] uppercase tracking-wider text-gray-400 flex items-center gap-1">
+                  <FaTrophy className="text-amber-400" size={10} /> Rating
+                </p>
+                <p className="text-2xl font-extrabold text-white mt-0.5">
+                  {Math.round(lcContest.contestRating)}
+                </p>
+              </div>
 
-
-              {/* Top Topics */}
-
-
-              {/* Rating Trend Graph */}
-              {!lcContest ? (
-                <Skeleton className="h-12" />
-              ) : renderTrendGraph()}
-
-              {/* LeetCode Badges */}
-              <div className="bg-black/30 border border-white/5 rounded-xl p-4">
-                <div className="flex items-center gap-2 mb-3">
-                  <FaMedal className="text-orange-400" />
-                  <h4 className="text-xs font-bold text-white uppercase tracking-wider">LeetCode Badges</h4>
-                  {lcBadges?.badgesCount > 0 && (
-                    <span className="ml-auto text-[10px] bg-orange-500/20 text-orange-400 px-2 py-0.5 rounded-full font-bold">
-                      {lcBadges.badgesCount} Earned
-                    </span>
-                  )}
-                </div>
-                {!lcBadges ? (
-                  <div className="flex items-center gap-2 text-gray-500 text-xs py-1">
-                    <FaSpinner className="animate-spin" /> Loading badges from LeetCode...
-                  </div>
-                ) : lcBadges.badges?.length > 0 ? (
-                  <div className="flex flex-wrap gap-4 items-start">
-                    {lcBadges.badges.map((b, i) => (
-                      <div key={i} title={b.displayName} className="flex flex-col items-center gap-1 group/b">
-                        <img
-                          src={getBadgeUrl(b.icon)}
-                          alt={b.displayName}
-                          className="w-12 h-12 object-contain hover:scale-125 transition-transform flex-shrink-0 drop-shadow-md"
-                          onError={(e) => { e.currentTarget.style.display = "none"; }}
-                        />
-                        <span className="text-[9px] text-gray-500 text-center w-14 truncate group-hover/b:text-gray-300 transition-colors">
-                          {b.displayName}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+              <div className="col-span-2 sm:col-span-1 bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-3 flex flex-col justify-center">
+                <p className="text-[10px] uppercase tracking-wider text-gray-400">
+                  Breakdown
+                </p>
+                {lcStats.easySolved !== undefined ? (
+                  <p className="text-xs font-semibold text-gray-200 mt-1 space-x-2">
+                    <span className="text-emerald-400">{lcStats.easySolved}E</span>
+                    <span className="text-amber-400">{lcStats.mediumSolved}M</span>
+                    <span className="text-rose-400">{lcStats.hardSolved}H</span>
+                  </p>
                 ) : (
-                  <p className="text-gray-500 text-xs italic">No badges found</p>
+                  <p className="text-xs font-semibold text-gray-200 mt-1">
+                    DSA &amp; Contests
+                  </p>
                 )}
               </div>
-
             </div>
+          )}
+
+          {/* Sparkline */}
+          {!lcContest ? <Skeleton className="h-14" /> : renderTrendGraph()}
+
+          {/* Compact Badges Strip */}
+          {lcBadges?.badges?.length > 0 && (
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
+              <span className="text-[11px] font-medium text-gray-400 flex items-center gap-1.5 shrink-0">
+                <FaMedal className="text-amber-400" size={12} />
+                {lcBadges.badgesCount} Badges
+              </span>
+              <div className="flex items-center gap-2 overflow-x-auto">
+                {lcBadges.badges.slice(0, 6).map((b, i) => (
+                  <img
+                    key={i}
+                    src={getBadgeUrl(b.icon)}
+                    alt={b.displayName}
+                    title={b.displayName}
+                    className="w-7 h-7 object-contain hover:scale-110 transition-transform shrink-0"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ── GITHUB ────────────────────────────────────────── */}
+        <div className="rounded-2xl border border-white/10 bg-[#0d1224]/80 backdrop-blur-xl p-5 hover:border-violet-500/40 transition-colors duration-300 shadow-lg flex flex-col gap-4">
+          {/* Header */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center shrink-0">
+                <SiGithub className="w-5 h-5 text-violet-300" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-white">GitHub</h3>
+                {github ? (
+                  <p className="text-xs text-gray-400">@{github.login}</p>
+                ) : (
+                  <Skeleton className="h-3 w-24 mt-1" />
+                )}
+              </div>
+            </div>
+
+            <a
+              href={personalData.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-200 text-xs font-medium hover:bg-violet-500/20 hover:border-violet-500/40 transition-colors no-underline"
+            >
+              <span>Profile</span>
+              <FiArrowUpRight size={13} />
+            </a>
           </div>
 
-          {/* ── GITHUB ────────────────────────────────────── */}
-          <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-violet-600 to-purple-600 rounded-3xl blur opacity-20 group-hover:opacity-40 transition duration-500" />
-            <div className="relative h-full bg-[#0d1224]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 hover:border-violet-500/50 transition-all duration-500 shadow-2xl flex flex-col gap-5">
+          {/* Repos + Followers */}
+          {!github ? (
+            <div className="grid grid-cols-2 gap-3">
+              <Skeleton className="h-16" />
+              <Skeleton className="h-16" />
+            </div>
+          ) : github.unavailable ? (
+            <div className="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3.5 text-xs text-gray-400">
+              Live GitHub API stats are temporarily rate-limited. View repositories directly on{" "}
+              <a
+                href={personalData.github}
+                target="_blank"
+                rel="noreferrer"
+                className="text-violet-300 underline"
+              >
+                GitHub
+              </a>
+              .
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-3">
+                <p className="text-[10px] uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                  <FaCodeBranch className="text-violet-400" size={10} /> Repositories
+                </p>
+                <p className="text-2xl font-extrabold text-white mt-0.5">
+                  {github.public_repos}
+                </p>
+              </div>
+              <div className="bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-3">
+                <p className="text-[10px] uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                  <FaStar className="text-violet-400" size={10} /> Followers
+                </p>
+                <p className="text-2xl font-extrabold text-white mt-0.5">
+                  {github.followers}
+                </p>
+              </div>
+            </div>
+          )}
 
-              {/* Header */}
-              <div className="flex justify-between items-center">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 bg-gradient-to-br from-violet-500 to-purple-700 rounded-2xl shadow-lg ring-1 ring-white/20">
-                    <SiGithub className="w-8 h-8 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white">GitHub</h3>
-                    {github
-                      ? <p className="text-violet-400 text-xs mt-0.5">@{github.login}</p>
-                      : <Skeleton className="h-3 w-24 mt-1" />}
-                  </div>
-                </div>
-                <a href={personalData.github} target="_blank" rel="noreferrer"
-                  className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white text-xs font-semibold hover:bg-violet-500 hover:border-violet-500 transition-all">
-                  Profile →
+          {/* Compact GitHub Streak */}
+          <div className="bg-black/25 rounded-xl border border-white/5 px-3.5 py-3 flex-1 flex flex-col justify-center">
+            <div className="flex items-center gap-1.5 mb-2">
+              <FaFire className="text-orange-400" size={12} />
+              <span className="text-[11px] font-semibold text-gray-300 uppercase tracking-wider">
+                Contributions &amp; Streak
+              </span>
+            </div>
+            {streakError ? (
+              <p className="text-xs text-gray-400 py-2">
+                View live contribution graph on{" "}
+                <a
+                  href={personalData.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-violet-300 underline"
+                >
+                  @{githubUser}
                 </a>
-              </div>
-
-              {/* Repos + Followers */}
-              {!github ? (
-                <div className="grid grid-cols-2 gap-4"><Skeleton className="h-24" /><Skeleton className="h-24" /></div>
-              ) : (
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white/5 border border-white/5 rounded-2xl p-5 flex flex-col justify-center items-center">
-                    <h4 className="text-4xl font-black text-white">{github.public_repos}</h4>
-                    <p className="text-gray-400 text-[10px] uppercase tracking-widest mt-1.5 flex items-center gap-1.5">
-                      <FaCodeBranch className="text-violet-400" /> Repositories
-                    </p>
-                  </div>
-                  <div className="bg-white/5 border border-white/5 rounded-2xl p-5 flex flex-col justify-center items-center">
-                    <h4 className="text-4xl font-black text-white">{github.followers}</h4>
-                    <p className="text-gray-400 text-[10px] uppercase tracking-widest mt-1.5 flex items-center gap-1.5">
-                      <FaStar className="text-violet-400" /> Followers
-                    </p>
-                  </div>
-                </div>
-              )}
-
-
-
-              {/* GitHub Streak */}
-              <div className="bg-black/40 rounded-2xl border border-white/5 p-4 flex flex-col">
-                <div className="flex items-center gap-2 mb-2">
-                  <FaFire className="text-orange-500" />
-                  <h4 className="text-xs font-bold text-white uppercase tracking-wider">Streaks & Contributions</h4>
-                </div>
-                <img loading="lazy"
-                  src={`https://github-readme-streak-stats.herokuapp.com/?user=${githubUser}&theme=transparent&hide_border=true&ring=A855F7&fire=FF6B6B&currStreakLabel=A855F7&sideNums=FFFFFF&currStreakNum=FFFFFF&sideLabels=9CA3AF&dates=6B7280`}
-                  alt="GitHub Streak"
-                  className="w-full h-auto object-contain hover:scale-[1.02] transition-transform duration-300"
-                />
-              </div>
-
-
-            </div>
+                .
+              </p>
+            ) : (
+              <img
+                loading="lazy"
+                src={`https://github-readme-streak-stats.herokuapp.com/?user=${githubUser}&theme=transparent&hide_border=true&ring=A855F7&fire=FF6B6B&currStreakLabel=A855F7&sideNums=FFFFFF&currStreakNum=FFFFFF&sideLabels=9CA3AF&dates=6B7280`}
+                alt="GitHub Streak"
+                onError={() => setStreakError(true)}
+                className="w-full max-h-28 object-contain"
+              />
+            )}
           </div>
-
         </div>
       </div>
     </section>

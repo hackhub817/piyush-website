@@ -1,27 +1,43 @@
-import { CgGitFork } from "react-icons/cg";
-import { IoStar } from "react-icons/io5";
-//footer
+import { personalData } from "@/utils/data/personal-data";
+
 function Footer() {
   return (
-    <div className="relative border-t bg-[#0d1224] border-[#353951] text-white">
-      <div className="mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] py-6 lg:py-10">
-        <div className="flex justify-center -z-40">
-          <div className="absolute top-0 h-[1px] w-1/2  bg-gradient-to-r from-transparent via-violet-500 to-transparent"></div>
-        </div>
-        <div className="flex flex-col md:flex-row items-center justify-between">
-          <p className="text-sm">
-            © Developer Portfolio by{" "}
+    <footer className="relative border-t border-zinc-200 bg-white text-zinc-700">
+      <div className="mx-auto px-4 sm:px-6 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] py-6">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs sm:text-sm text-zinc-600">
+            &copy; {new Date().getFullYear()}{" "}
             <a
               target="_blank"
-              href="https://www.linkedin.com/in/piyush-gupta-06b020213/"
-              className="text-[#16f2b3]"
+              rel="noreferrer"
+              href={personalData.linkedIn}
+              className="text-emerald-700 font-semibold hover:underline no-underline"
             >
-              Piyush Gupta
+              {personalData.name}
             </a>
+            . Engineered with React &amp; Tailwind CSS.
           </p>
+
+          <div className="flex flex-wrap items-center gap-5 text-xs text-zinc-600">
+            <a href="/#about" className="hover:text-emerald-700 transition-colors no-underline">
+              About
+            </a>
+            <a href="/#experience" className="hover:text-emerald-700 transition-colors no-underline">
+              Experience
+            </a>
+            <a href="/#skills" className="hover:text-emerald-700 transition-colors no-underline">
+              Skills
+            </a>
+            <a href="/#projects" className="hover:text-emerald-700 transition-colors no-underline">
+              Projects
+            </a>
+            <a href="/#contact" className="hover:text-emerald-700 transition-colors no-underline">
+              Contact
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
 

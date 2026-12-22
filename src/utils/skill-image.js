@@ -100,10 +100,13 @@ export const skillsImage = (skill) => {
     case "javascript":
       return javascript;
     case "next js":
+    case "next.js":
+    case "nextjs":
       return nextJS;
     case "nuxt js":
       return nuxtJS;
     case "react":
+    case "react.js":
       return react;
     case "svelte":
       return svelte;
@@ -124,21 +127,36 @@ export const skillsImage = (skill) => {
     case "mongodb":
       return mongoDB;
     case "node js":
+    case "node.js":
       return nodejs;
     case "mysql":
       return mysql;
     case "postgresql":
       return postgresql;
     case "tailwind":
+    case "tailwind css":
+    case "tailwindcss":
       return tailwind;
     case "springboot":
     case "spring boot":
       return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg";
     case "spring ai":
     case "spring security":
+    case "spring data jpa":
       return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg";
+    case "hibernate":
+      return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/hibernate/hibernate-original.svg";
+    case "java (8/17/21)":
+      return java;
     case "kafka":
+    case "apache kafka":
       return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg";
+    case "kubernetes":
+      return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg";
+    case "jenkins":
+      return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg";
+    case "microservices":
+      return docker;
     case "redis":
       return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg";
     case "stripe":

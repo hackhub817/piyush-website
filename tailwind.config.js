@@ -10,7 +10,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["DM Sans", "system-ui", "sans-serif"],
-        display: ["Plus Jakarta Sans", "DM Sans", "sans-serif"],
+        display: ["Bricolage Grotesque", "DM Sans", "sans-serif"],
         mono: ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       screens: {

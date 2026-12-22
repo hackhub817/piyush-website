@@ -100,6 +100,8 @@ export const skillsImage = (skill) => {
     case "javascript":
       return javascript;
     case "next js":
+    case "next.js":
+    case "nextjs":
       return nextJS;
     case "nuxt js":
       return nuxtJS;
@@ -132,6 +134,8 @@ export const skillsImage = (skill) => {
     case "postgresql":
       return postgresql;
     case "tailwind":
+    case "tailwind css":
+    case "tailwindcss":
       return tailwind;
     case "springboot":
     case "spring boot":

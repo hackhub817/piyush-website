@@ -10,7 +10,7 @@ import ScrollToTop from "./components/helper/scroll-to-top";
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <ToastContainer theme="dark" position="bottom-right" />
+    <ToastContainer theme="light" position="bottom-right" />
     <App />
     <ScrollToTop />
     <Footer />

@@ -19,7 +19,7 @@ const ContactSection = React.lazy(() => import("./components/homepage/contact"))
 export default function App() {
   return (
     <>
-      <main className="min-h-screen relative mx-auto sm:px-1 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-white overflow-x-hidden overflow-y-clip">
+      <main className="min-h-screen relative mx-auto sm:px-1 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-zinc-950 overflow-x-hidden overflow-y-clip">
         <div className="max-w-7xl w-full mx-auto">
           <Navbar />
           <HeroSection />
@@ -27,7 +27,7 @@ export default function App() {
           <AboutSection />
           {/* <LeetCode /> */}
           
-          <Suspense fallback={<div className="text-center py-20 text-gray-500">Loading section...</div>}>
+          <Suspense fallback={<div className="text-center py-20 text-zinc-600">Loading section...</div>}>
             <Experiences />
             <Skills />
             <Projects />

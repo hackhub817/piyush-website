@@ -13,7 +13,8 @@ const FEATURED_PROJECTS = [
     title: "PostCompass",
     subtitle: "Free, Open-Source Desktop App for PostgreSQL",
     image: "/projects/postcompass.jpg",
-    imageAlt: "PostCompass PostgreSQL desktop client UI showing table grid, SQL editor, and EXPLAIN ANALYZE tree",
+    imageAlt:
+      "PostCompass PostgreSQL desktop client UI showing table grid, SQL editor, and EXPLAIN ANALYZE tree",
     description:
       "Free, open-source 3.6 MB native PostgreSQL client where the interface is the product. Built because free Postgres clients felt dated and cluttered while polished ones were paid or heavy before your first query.",
     details: [
@@ -31,8 +32,6 @@ const FEATURED_PROJECTS = [
     liveUrl: "https://www.postcompass.cloud/",
     liveLabel: "Download / Site",
     githubUrl: "",
-    accentBar: "from-sky-400 via-[#16f2b3] to-violet-500",
-    eyebrowCls: "text-[#16f2b3]",
     reverse: false,
   },
   {
@@ -42,7 +41,8 @@ const FEATURED_PROJECTS = [
     title: "BuildyAi SaaS Platform",
     subtitle: "AI Full-Stack Application Generator with RAG & Billing",
     image: "/projects/buildyai.jpg",
-    imageAlt: "BuildyAi AI SaaS dashboard showing prompt input, generated architecture, and Stripe billing status",
+    imageAlt:
+      "BuildyAi AI SaaS dashboard showing prompt input, generated architecture, and Stripe billing status",
     description:
       "AI-powered SaaS platform enabling teams and developers to generate full-stack web applications from natural language prompts using Spring AI and RAG pipelines.",
     details: [
@@ -59,8 +59,6 @@ const FEATURED_PROJECTS = [
     technologies: ["Java", "Spring Boot", "Spring AI", "Spring Security", "Stripe", "PostgreSQL"],
     liveUrl: "",
     githubUrl: "",
-    accentBar: "from-[#16f2b3] via-violet-500 to-pink-500",
-    eyebrowCls: "text-pink-300",
     reverse: true,
   },
 ];
@@ -72,7 +70,8 @@ const OTHER_PROJECTS = [
     category: "EdTech • Web Platform",
     title: "College Aur Corporate",
     image: "/projects/collegeaurcorporate.jpg",
-    imageAlt: "College Aur Corporate career guidance and placement roadmap platform preview",
+    imageAlt:
+      "College Aur Corporate career guidance and placement roadmap platform preview",
     description:
       "Career guidance and placement-preparation platform built to help students and fresh graduates bridge the gap from campus to corporate tech roles.",
     details: [
@@ -83,7 +82,6 @@ const OTHER_PROJECTS = [
     technologies: ["Full-Stack Web", "REST APIs", "Responsive UI"],
     liveUrl: "https://collegeaurcorporate.com/",
     liveLabel: "Visit Site",
-    accentBar: "from-violet-500/80 via-indigo-400/50 to-transparent",
   },
   {
     id: "lovebird",
@@ -102,7 +100,6 @@ const OTHER_PROJECTS = [
     technologies: ["Node JS", "Express", "React", "MongoDB", "Tailwind"],
     liveUrl: "https://love-bird.onrender.com/",
     liveLabel: "Open App",
-    accentBar: "from-[#16f2b3]/80 via-emerald-400/50 to-transparent",
   },
   {
     id: "kyuration",
@@ -110,7 +107,8 @@ const OTHER_PROJECTS = [
     category: "Browser Extension • MV3",
     title: "Kyuration",
     image: "/projects/14.jpg",
-    imageAlt: "Kyurations Chrome extension popup for saving lists, summaries, and tags",
+    imageAlt:
+      "Kyurations Chrome extension popup for saving lists, summaries, and tags",
     description:
       "TypeScript and React Chrome extension for curating web pages, editing summaries, and tagging resources with cloud-synced lists.",
     details: [
@@ -120,7 +118,6 @@ const OTHER_PROJECTS = [
     highlight: "Chrome MV3 Extension",
     technologies: ["React", "typescript", "Tailwind", "vitejs"],
     liveUrl: "",
-    accentBar: "from-amber-400/80 via-orange-400/50 to-transparent",
   },
 ];
 
@@ -132,7 +129,7 @@ function TechList({ technologies }) {
         return (
           <span
             key={tech}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-[11px] font-medium text-gray-200"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-50 border border-zinc-200 text-[11px] font-medium text-zinc-700"
           >
             {iconSrc ? (
               <img
@@ -142,7 +139,7 @@ function TechList({ technologies }) {
                 className="w-3.5 h-3.5 object-contain shrink-0"
               />
             ) : (
-              <span className="w-1.5 h-1.5 rounded-full bg-[#16f2b3]/80 shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
             )}
             <span>{tech}</span>
           </span>
@@ -155,7 +152,7 @@ function TechList({ technologies }) {
 function ProjectAction({ liveUrl, liveLabel, githubUrl, title }) {
   if (!liveUrl && !githubUrl) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-gray-400 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-lg shrink-0">
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-600 bg-zinc-100 border border-zinc-200 px-2.5 py-1 rounded-lg shrink-0">
         <FiLock size={11} />
         Private
       </span>
@@ -170,7 +167,7 @@ function ProjectAction({ liveUrl, liveLabel, githubUrl, title }) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${title} GitHub`}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-gray-200 hover:text-white text-xs font-medium transition-colors no-underline"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-700 hover:text-zinc-950 text-xs font-medium transition-colors no-underline"
         >
           <FaGithub size={13} />
           <span>Code</span>
@@ -182,7 +179,7 @@ function ProjectAction({ liveUrl, liveLabel, githubUrl, title }) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${title} website`}
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#16f2b3]/10 border border-[#16f2b3]/30 text-[#16f2b3] hover:bg-[#16f2b3]/20 text-xs font-semibold transition-colors no-underline"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition-colors no-underline"
         >
           <span>{liveLabel || "Live"}</span>
           <FiArrowUpRight size={13} />
@@ -203,34 +200,30 @@ const Projects = () => {
       {/* Editorial Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#16f2b3]">
+          <span className="text-xs font-mono uppercase tracking-[0.2em] text-emerald-700 font-semibold">
             04 / Featured Architectures
           </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-white mt-1.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-950 mt-1.5">
             Selected products &amp; engineering builds
           </h2>
         </div>
 
-        <span className="self-start sm:self-auto text-xs font-mono text-gray-400 bg-[#0d1224]/80 border border-white/10 px-3 py-1.5 rounded-full">
+        <span className="self-start sm:self-auto text-xs font-mono text-zinc-600 bg-white border border-zinc-200 px-3 py-1.5 rounded-full shadow-sm">
           2 Flagship &bull; 3 Shipped
         </span>
       </div>
 
-      {/* Flagship Alternating Showcase Cards with Photos + Deep Breakdown */}
+      {/* Flagship Alternating Showcase Cards */}
       <div className="space-y-6 mb-6">
         {FEATURED_PROJECTS.map((project) => (
           <div key={project.id} className="relative group">
-            <div
-              className={`absolute -inset-[1px] rounded-2xl bg-gradient-to-r ${project.accentBar} opacity-20 group-hover:opacity-45 blur-sm transition duration-500 pointer-events-none`}
-            />
+            <div className="relative rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-md hover:border-emerald-300 transition-colors">
+              <div className="h-[2px] w-full bg-gradient-to-r from-emerald-600 via-emerald-400/50 to-transparent" />
 
-            <div className="relative rounded-2xl border border-white/10 bg-[#0d1224]/90 backdrop-blur-xl overflow-hidden shadow-2xl">
-              <div className={`h-[2px] w-full bg-gradient-to-r ${project.accentBar}`} />
-
-              <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                 {/* Photo Preview Column */}
                 <div
-                  className={`lg:col-span-6 ${
+                  className={`lg:col-span-6 min-w-0 ${
                     project.reverse ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
@@ -243,7 +236,7 @@ const Projects = () => {
                         title: project.title,
                       })
                     }
-                    className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/10 bg-black/40 group/img block text-left focus:outline-none focus:ring-2 focus:ring-[#16f2b3]"
+                    className="relative w-full aspect-video rounded-xl overflow-hidden border border-zinc-200 bg-zinc-100 group/img block text-left focus:outline-none focus:ring-2 focus:ring-emerald-600 shadow-sm"
                     aria-label={`Preview ${project.title} screenshot`}
                   >
                     <img
@@ -252,22 +245,21 @@ const Projects = () => {
                       alt={project.imageAlt}
                       className="w-full h-full object-cover object-top group-hover/img:scale-[1.03] transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0d1224]/70 via-transparent to-transparent opacity-60 group-hover/img:opacity-80 transition-opacity" />
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0d1224]/85 backdrop-blur-md border border-white/15 text-[11px] font-medium text-gray-200 opacity-0 group-hover/img:opacity-100 transition-opacity">
-                      <FiMaximize2 size={11} className="text-[#16f2b3]" />
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-md border border-zinc-200 text-[11px] font-medium text-zinc-800 shadow opacity-0 group-hover/img:opacity-100 transition-opacity">
+                      <FiMaximize2 size={11} className="text-emerald-700" />
                       Expand
                     </span>
                   </button>
 
                   {/* Pipeline Strip Under Image */}
-                  <div className="mt-3 rounded-xl bg-black/30 border border-white/10 px-3.5 py-2.5 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-mono text-gray-300">
+                  <div className="mt-3 rounded-xl bg-zinc-50 border border-zinc-200 px-3.5 py-2.5 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-mono text-zinc-700">
                     {project.pipeline.map((step, i) => (
                       <React.Fragment key={step}>
-                        <span className="text-gray-200">{step}</span>
+                        <span className="text-zinc-800 font-medium">{step}</span>
                         {i < project.pipeline.length - 1 && (
                           <FiArrowRight
                             size={11}
-                            className="text-[#16f2b3] shrink-0"
+                            className="text-emerald-700 shrink-0"
                           />
                         )}
                       </React.Fragment>
@@ -277,21 +269,19 @@ const Projects = () => {
 
                 {/* Detailed Description Column */}
                 <div
-                  className={`lg:col-span-6 flex flex-col gap-4 ${
+                  className={`lg:col-span-6 min-w-0 flex flex-col gap-4 ${
                     project.reverse ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <span
-                        className={`text-[11px] font-mono uppercase tracking-wider font-semibold ${project.eyebrowCls}`}
-                      >
+                  <div className="flex flex-col min-[420px]:flex-row min-[420px]:items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-emerald-700">
                         {project.num} / {project.eyebrow}
                       </span>
-                      <h3 className="text-xl sm:text-2xl font-bold text-white mt-1">
+                      <h3 className="text-xl sm:text-2xl font-bold text-zinc-950 mt-1">
                         {project.title}
                       </h3>
-                      <p className="text-xs sm:text-sm font-medium text-gray-400 mt-0.5">
+                      <p className="text-xs sm:text-sm font-medium text-zinc-600 mt-0.5">
                         {project.subtitle}
                       </p>
                     </div>
@@ -304,7 +294,7 @@ const Projects = () => {
                     />
                   </div>
 
-                  <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
                     {project.description}
                   </p>
 
@@ -313,11 +303,11 @@ const Projects = () => {
                     {project.details.map((point, idx) => (
                       <li
                         key={idx}
-                        className="text-xs text-gray-300 leading-relaxed flex items-start gap-2.5"
+                        className="text-xs text-zinc-600 leading-relaxed flex items-start gap-2.5"
                       >
                         <FaCheckCircle
                           size={11}
-                          className="text-[#16f2b3] shrink-0 mt-1"
+                          className="text-emerald-700 shrink-0 mt-1"
                         />
                         <span>{point}</span>
                       </li>
@@ -325,23 +315,23 @@ const Projects = () => {
                   </ul>
 
                   {/* Metrics Row */}
-                  <div className="grid grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5">
                     {project.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2"
+                        className="rounded-xl bg-zinc-50 border border-zinc-200 px-3 py-2 min-w-0"
                       >
-                        <p className="text-sm font-extrabold text-white truncate">
+                        <p className="font-display text-sm font-bold text-zinc-950">
                           {m.value}
                         </p>
-                        <p className="text-[10px] uppercase tracking-wider text-gray-400 mt-0.5 truncate">
+                        <p className="text-[10px] uppercase tracking-wider text-zinc-600 mt-0.5">
                           {m.label}
                         </p>
                       </div>
                     ))}
                   </div>
 
-                  <div className="pt-2 border-t border-white/10">
+                  <div className="pt-2 border-t border-zinc-200">
                     <TechList technologies={project.technologies} />
                   </div>
                 </div>
@@ -352,13 +342,13 @@ const Projects = () => {
       </div>
 
       {/* Bottom Row: 3 Visual Project Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {OTHER_PROJECTS.map((project) => (
           <div
             key={project.id}
-            className="relative group rounded-2xl border border-white/10 bg-[#0d1224]/85 backdrop-blur-xl overflow-hidden shadow-xl hover:border-white/20 transition-all duration-300 flex flex-col"
+            className="min-w-0 relative group rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-sm hover:border-emerald-300 transition-all duration-300 flex flex-col"
           >
-            <div className={`h-[2px] w-full bg-gradient-to-r ${project.accentBar}`} />
+            <div className="h-[2px] w-full bg-gradient-to-r from-emerald-600 via-emerald-400/40 to-transparent" />
 
             {/* Card Top Photo */}
             <button
@@ -370,7 +360,7 @@ const Projects = () => {
                   title: project.title,
                 })
               }
-              className="relative w-full aspect-video overflow-hidden border-b border-white/10 bg-black/40 group/img block text-left"
+              className="relative w-full aspect-video overflow-hidden border-b border-zinc-200 bg-zinc-100 group/img block text-left"
               aria-label={`Preview ${project.title} screenshot`}
             >
               <img
@@ -379,15 +369,14 @@ const Projects = () => {
                 alt={project.imageAlt}
                 className="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1224]/80 via-transparent to-transparent" />
-              <span className="absolute top-3 left-3 text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0d1224]/85 backdrop-blur-md border border-white/15 text-gray-200">
-                <span className="text-pink-400 font-bold mr-1">
+              <span className="absolute top-3 left-3 text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200 text-zinc-800 shadow-sm">
+                <span className="text-emerald-700 font-bold mr-1">
                   {project.num}
                 </span>
                 &bull; {project.category}
               </span>
-              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#0d1224]/85 border border-white/15 text-[10px] text-gray-200 opacity-0 group-hover/img:opacity-100 transition-opacity">
-                <FiMaximize2 size={10} className="text-[#16f2b3]" />
+              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/95 border border-zinc-200 text-[10px] text-zinc-800 shadow opacity-0 group-hover/img:opacity-100 transition-opacity">
+                <FiMaximize2 size={10} className="text-emerald-700" />
                 Zoom
               </span>
             </button>
@@ -395,7 +384,7 @@ const Projects = () => {
             <div className="p-5 flex flex-col justify-between gap-4 flex-1">
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#16f2b3] transition-colors">
+                  <h3 className="text-base sm:text-lg font-bold text-zinc-950 group-hover:text-emerald-700 transition-colors">
                     {project.title}
                   </h3>
                   <ProjectAction
@@ -405,7 +394,7 @@ const Projects = () => {
                   />
                 </div>
 
-                <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
                   {project.description}
                 </p>
 
@@ -413,17 +402,17 @@ const Projects = () => {
                   {project.details.map((d, i) => (
                     <li
                       key={i}
-                      className="text-xs text-gray-400 leading-relaxed flex items-start gap-2"
+                      className="text-xs text-zinc-600 leading-relaxed flex items-start gap-2"
                     >
-                      <span className="text-[#16f2b3] mt-0.5">&#9657;</span>
+                      <span className="text-emerald-700 mt-0.5">&#9657;</span>
                       <span>{d}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="space-y-3 pt-3 border-t border-white/10">
-                <div className="text-[11px] font-mono text-[#16f2b3]">
+              <div className="space-y-3 pt-3 border-t border-zinc-200">
+                <div className="text-[11px] font-mono text-emerald-700 font-semibold">
                   {project.highlight}
                 </div>
                 <TechList technologies={project.technologies} />
@@ -433,33 +422,33 @@ const Projects = () => {
         ))}
       </div>
 
-      {/* Lightbox Modal for Full-Resolution Screenshot Inspection */}
+      {/* Lightbox Modal */}
       {lightbox && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`${lightbox.title} screenshot preview`}
           onClick={() => setLightbox(null)}
-          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[100] bg-zinc-950/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-5xl w-full rounded-2xl border border-white/15 bg-[#0d1224] overflow-hidden shadow-2xl"
+            className="relative max-w-5xl w-full rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-2xl"
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-              <span className="text-sm font-semibold text-white">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-200">
+              <span className="text-sm font-semibold text-zinc-950">
                 {lightbox.title}
               </span>
               <button
                 type="button"
                 onClick={() => setLightbox(null)}
                 aria-label="Close preview"
-                className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                className="p-1.5 rounded-lg text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
               >
                 <FiX size={18} />
               </button>
             </div>
-            <div className="max-h-[80vh] overflow-auto bg-black/40 flex items-center justify-center">
+            <div className="max-h-[80vh] overflow-auto bg-zinc-100 flex items-center justify-center">
               <img
                 src={lightbox.src}
                 alt={lightbox.alt}

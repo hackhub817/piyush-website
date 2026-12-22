@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import { personalData } from "@/utils/data/personal-data";
 import { BiLogoLinkedin } from "react-icons/bi";
 import { CiLocationOn } from "react-icons/ci";
 import { IoLogoGithub, IoMdCall } from "react-icons/io";
 import { MdAlternateEmail, MdSend } from "react-icons/md";
 import { SiLeetcode, SiGeeksforgeeks, SiHackerrank } from "react-icons/si";
-import emailjs from '@emailjs/browser';
-import { toast } from 'react-toastify';
+import emailjs from "@emailjs/browser";
+import { toast } from "react-toastify";
 
 function ContactSection() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSending, setIsSending] = useState(false);
 
   const handleChange = (e) => {
@@ -26,10 +26,15 @@ function ContactSection() {
     setIsSending(true);
 
     try {
-      // Look for VITE_ or NEXT_PUBLIC_ keys depending on how the user configured their .env
-      const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID || import.meta.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-      const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || import.meta.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || import.meta.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+      const serviceID =
+        import.meta.env.VITE_EMAILJS_SERVICE_ID ||
+        import.meta.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+      const templateID =
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID ||
+        import.meta.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+      const publicKey =
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY ||
+        import.meta.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
       if (!serviceID || !templateID || !publicKey) {
         toast.error("EmailJS credentials are not configured in .env");
@@ -51,7 +56,7 @@ function ContactSection() {
       );
 
       toast.success("Message sent successfully!");
-      setFormData({ name: '', email: '', message: '' });
+      setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       console.error(error);
       toast.error("Failed to send message. Please try again later.");
@@ -61,146 +66,210 @@ function ContactSection() {
   };
 
   return (
-    <div id="contact" className="my-12 lg:my-24 relative text-white max-w-7xl mx-auto px-4 sm:px-6">
-
-      {/* Decorative vertical literal */}
-      <div className="hidden lg:flex flex-col items-center absolute top-24 -right-16 opacity-50">
-        <span className="bg-[#1a1443] w-fit text-white rotate-90 p-2 px-5 text-xl rounded-md font-bold tracking-widest">
-          CONTACT
-        </span>
-        <span className="h-48 w-[2px] bg-gradient-to-b from-[#1a1443] to-transparent mt-12"></span>
-      </div>
-
-      {/* Main Grid */}
-      <div className="flex justify-center my-8 lg:py-8">
-        <div className="flex items-center">
-          <span className="w-12 md:w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl md:text-2xl rounded-md font-bold uppercase tracking-wide shadow-lg">
-            Get In Touch
+    <section
+      id="contact"
+      className="py-12 lg:py-16 px-4 sm:px-6 relative z-10 max-w-7xl mx-auto"
+    >
+      {/* Editorial Section Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="text-xs font-mono uppercase tracking-[0.2em] text-emerald-700 font-semibold">
+            06 / Contact
           </span>
-          <span className="w-12 md:w-24 h-[2px] bg-[#1a1443]"></span>
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-950 mt-1.5">
+            Let&apos;s build something reliable together
+          </h2>
         </div>
+
+        <span className="self-start sm:self-auto text-xs font-mono text-zinc-600 bg-white border border-zinc-200 px-3 py-1.5 rounded-full shadow-sm">
+          Open to Backend &amp; AI Engineering Roles
+        </span>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start mt-12 relative">
-
-        {/* Glow behind form */}
-        <div className="absolute -inset-[10px] bg-gradient-to-r from-violet-600 to-pink-600 rounded-[2.5rem] opacity-20 blur-2xl pointer-events-none lg:col-span-7"></div>
-
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left: Contact Form */}
-        <div className="lg:col-span-7 bg-[#0d1224]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl relative">
-          <p className="text-gray-300 mb-8 text-sm sm:text-base leading-relaxed">
-            Open to backend engineering roles, distributed systems architecture discussions, and impactful product collaborations. Feel free to reach out directly below.
-          </p>
+        <div className="lg:col-span-7 min-w-0 rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-md flex flex-col">
+          <div className="h-[2px] w-full bg-gradient-to-r from-emerald-600 via-emerald-400/50 to-transparent" />
 
-          <form onSubmit={handleSendEmail} className="flex flex-col gap-6">
-            <div className="flex flex-col gap-2">
-              <label className="text-xs uppercase tracking-wider text-pink-400 font-bold">Your Name</label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium"
-                placeholder="John Doe"
-              />
+          <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <p className="text-zinc-600 mb-6 text-xs sm:text-sm leading-relaxed">
+                Open to backend engineering roles, distributed systems architecture discussions, and impactful product collaborations. Send a message directly below.
+              </p>
+
+              <form onSubmit={handleSendEmail} className="flex flex-col gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-2">
+                    <label
+                      htmlFor="contact-name"
+                      className="text-[11px] font-mono uppercase tracking-wider text-zinc-700 font-semibold"
+                    >
+                      Your Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      name="name"
+                      required
+                      value={formData.name}
+                      onChange={handleChange}
+                      className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-950 placeholder-zinc-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/30 transition-all"
+                      placeholder="John Doe"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <label
+                      htmlFor="contact-email"
+                      className="text-[11px] font-mono uppercase tracking-wider text-zinc-700 font-semibold"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-950 placeholder-zinc-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/30 transition-all"
+                      placeholder="john@example.com"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor="contact-message"
+                    className="text-[11px] font-mono uppercase tracking-wider text-zinc-700 font-semibold"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows={4}
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-sm text-zinc-950 placeholder-zinc-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/30 transition-all resize-none"
+                    placeholder="Hello Piyush, I'd like to discuss..."
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSending}
+                  className="mt-1 w-full sm:w-auto self-start bg-emerald-700 hover:bg-emerald-800 text-white px-7 py-3 rounded-xl font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-md flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed group"
+                >
+                  <span>{isSending ? "Sending..." : "Send Message"}</span>
+                  {!isSending && (
+                    <MdSend
+                      size={17}
+                      className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                    />
+                  )}
+                </button>
+              </form>
             </div>
-
-            <div className="flex flex-col gap-2">
-              <label className="text-xs uppercase tracking-wider text-pink-400 font-bold">Email Address</label>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium"
-                placeholder="john@example.com"
-              />
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <label className="text-xs uppercase tracking-wider text-pink-400 font-bold">Your Message</label>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                rows={5}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-medium resize-none"
-                placeholder="Hello Piyush! I'd like to discuss..."
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSending}
-              className="mt-4 w-full sm:w-auto self-start bg-gradient-to-r from-violet-600 to-pink-500 hover:from-violet-500 hover:to-pink-400 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed group"
-            >
-              <span>{isSending ? "Sending..." : "Send Message"}</span>
-              {!isSending && <MdSend size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
-            </button>
-          </form>
+          </div>
         </div>
 
-        {/* Right: Explicit Contact Details */}
-        <div className="lg:col-span-5 flex flex-col justify-center h-full p-6 sm:p-10 lg:pl-12">
+        {/* Right: Contact Details & Socials */}
+        <div className="lg:col-span-5 min-w-0 rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-md flex flex-col">
+          <div className="h-[2px] w-full bg-gradient-to-r from-emerald-600 via-emerald-400/50 to-transparent" />
 
-          <h3 className="text-2xl font-bold bg-gradient-to-r from-pink-400 to-violet-400 bg-clip-text text-transparent mb-8">Contact Details</h3>
+          <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-8">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">
+                Direct Channels
+              </span>
+              <h3 className="text-lg sm:text-xl font-bold text-zinc-950 mt-1 mb-6">
+                Contact Details
+              </h3>
 
-          <div className="flex flex-col gap-8">
-            <a
-              href={`mailto:${personalData.email}`}
-              className="text-sm md:text-base flex items-center gap-4 group no-underline"
-            >
-              <div className="w-12 h-12 bg-[#8b98a5]/20 group-hover:bg-violet-600/30 border border-white/10 rounded-full flex items-center justify-center transition-all duration-300">
-                <MdAlternateEmail className="text-gray-300 group-hover:text-violet-400 transition-colors" size={20} />
+              <div className="flex flex-col gap-4">
+                <a
+                  href={`mailto:${personalData.email}`}
+                  className="flex items-center gap-3.5 p-3 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-emerald-300 transition-colors group no-underline"
+                >
+                  <div className="w-10 h-10 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-center shrink-0">
+                    <MdAlternateEmail className="text-emerald-700" size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-mono uppercase tracking-wider text-zinc-600">
+                      Email
+                    </span>
+                    <span className="block text-sm text-zinc-950 font-medium group-hover:text-emerald-700 truncate">
+                      {personalData.email}
+                    </span>
+                  </div>
+                </a>
+
+                <a
+                  href={`tel:${personalData.phone.replace(/\s+/g, "")}`}
+                  className="flex items-center gap-3.5 p-3 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-emerald-300 transition-colors group no-underline"
+                >
+                  <div className="w-10 h-10 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-center shrink-0">
+                    <IoMdCall className="text-emerald-700" size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-mono uppercase tracking-wider text-zinc-600">
+                      Phone
+                    </span>
+                    <span className="block text-sm text-zinc-950 font-medium group-hover:text-emerald-700 break-words">
+                      {personalData.phone}
+                    </span>
+                  </div>
+                </a>
+
+                <div className="flex items-center gap-3.5 p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                  <div className="w-10 h-10 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-center shrink-0">
+                    <CiLocationOn className="text-emerald-700" size={20} />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-mono uppercase tracking-wider text-zinc-600">
+                      Location
+                    </span>
+                    <span className="block text-sm text-zinc-950 font-medium break-words">
+                      {personalData.address}
+                    </span>
+                  </div>
+                </div>
               </div>
-              <span className="text-gray-300 font-medium group-hover:text-white transition-colors">{personalData.email}</span>
-            </a>
+            </div>
 
-            <a
-              href={`tel:${personalData.phone.replace(/\s+/g, "")}`}
-              className="text-sm md:text-base flex items-center gap-4 group no-underline"
-            >
-              <div className="w-12 h-12 bg-[#8b98a5]/20 group-hover:bg-pink-500/30 border border-white/10 rounded-full flex items-center justify-center transition-all duration-300">
-                <IoMdCall className="text-gray-300 group-hover:text-pink-400 transition-colors" size={20} />
-              </div>
-              <span className="text-gray-300 font-medium group-hover:text-white transition-colors">{personalData.phone}</span>
-            </a>
+            <div className="pt-6 border-t border-zinc-200">
+              <h4 className="text-[11px] font-mono font-semibold text-zinc-600 mb-3 uppercase tracking-wider">
+                Connect
+              </h4>
 
-            <div className="text-sm md:text-base flex items-center gap-4 group">
-              <div className="w-12 h-12 bg-[#8b98a5]/20 group-hover:bg-green-500/30 border border-white/10 rounded-full flex items-center justify-center transition-all duration-300">
-                <CiLocationOn className="text-gray-300 group-hover:text-green-400 transition-colors" size={24} />
+              <div className="flex items-center gap-2.5 flex-wrap">
+                {[
+                  { label: "GitHub", icon: <IoLogoGithub size={20} />, link: personalData.github },
+                  { label: "LinkedIn", icon: <BiLogoLinkedin size={20} />, link: personalData.linkedIn },
+                  { label: "LeetCode", icon: <SiLeetcode size={18} />, link: personalData.leetcode },
+                  { label: "GeeksforGeeks", icon: <SiGeeksforgeeks size={18} />, link: "https://auth.geeksforgeeks.org/user/piyushguptaji123/practice" },
+                  { label: "HackerRank", icon: <SiHackerrank size={18} />, link: "https://www.hackerrank.com/profile/sec_L_piyush" },
+                ].map((social) => (
+                  <a
+                    key={social.label}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.label}
+                    title={social.label}
+                    href={social.link}
+                    className="w-10 h-10 bg-zinc-50 border border-zinc-200 rounded-xl flex items-center justify-center text-zinc-700 hover:text-emerald-700 hover:border-emerald-300 transition-all duration-200 hover:-translate-y-0.5"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
               </div>
-              <span className="text-gray-300 font-medium group-hover:text-white transition-colors">{personalData.address}</span>
             </div>
           </div>
-
-          <h3 className="text-lg font-bold text-gray-400 mt-12 mb-6 uppercase tracking-wider">Connect</h3>
-
-          <div className="flex items-center gap-4 flex-wrap">
-            {[
-              { label: "GitHub", icon: <IoLogoGithub size={24} />, link: personalData.github, color: "hover:bg-gray-700" },
-              { label: "LinkedIn", icon: <BiLogoLinkedin size={24} />, link: personalData.linkedIn, color: "hover:bg-blue-600" },
-              { label: "LeetCode", icon: <SiLeetcode size={20} />, link: personalData.leetcode, color: "hover:bg-orange-500" },
-              { label: "GeeksforGeeks", icon: <SiGeeksforgeeks size={20} />, link: "https://auth.geeksforgeeks.org/user/piyushguptaji123/practice", color: "hover:bg-green-600" },
-              { label: "HackerRank", icon: <SiHackerrank size={20} />, link: "https://www.hackerrank.com/profile/sec_L_piyush", color: "hover:bg-green-500" }
-            ].map((social, idx) => (
-              <a
-                key={idx}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.label}
-                href={social.link}
-                className={`w-12 h-12 bg-[#8b98a5]/20 border border-white/10 rounded-full flex items-center justify-center text-gray-300 ${social.color} hover:text-white transition-all duration-300 shadow-md transform hover:-translate-y-1 hover:shadow-xl`}
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
-
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

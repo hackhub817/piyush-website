@@ -12,32 +12,27 @@ const SOCIAL_LINKS = [
   {
     label: "GitHub profile",
     href: personalData.github,
-    icon: <BsGithub size={20} />,
-    hoverCls: "hover:border-white/40 hover:text-white",
+    icon: <BsGithub size={19} />,
   },
   {
     label: "LinkedIn profile",
     href: personalData.linkedIn,
-    icon: <BsLinkedin size={20} />,
-    hoverCls: "hover:border-blue-400/50 hover:text-blue-400",
+    icon: <BsLinkedin size={19} />,
   },
   {
     label: "LeetCode profile",
     href: personalData.leetcode,
-    icon: <SiLeetcode size={20} />,
-    hoverCls: "hover:border-amber-400/50 hover:text-amber-400",
+    icon: <SiLeetcode size={19} />,
   },
   {
     label: "GeeksforGeeks profile",
     href: "https://auth.geeksforgeeks.org/user/piyushguptaji123/practice",
-    icon: <SiGeeksforgeeks size={20} />,
-    hoverCls: "hover:border-emerald-400/50 hover:text-emerald-400",
+    icon: <SiGeeksforgeeks size={19} />,
   },
   {
     label: "HackerRank profile",
     href: "https://www.hackerrank.com/profile/sec_L_piyush",
-    icon: <SiHackerrank size={20} />,
-    hoverCls: "hover:border-green-400/50 hover:text-green-400",
+    icon: <SiHackerrank size={19} />,
   },
 ];
 
@@ -49,32 +44,28 @@ const HERO_STATS = [
 
 const ARCHITECTURE_LAYERS = [
   {
-    icon: <FaServer className="text-violet-400" size={16} />,
+    icon: <FaServer className="text-emerald-700" size={15} />,
     title: "Core Backend & APIs",
     stack: "Java • Spring Boot • OpenFeign • Resilience4j",
     badge: "10+ Services",
-    badgeCls: "text-violet-300 bg-violet-500/15 border-violet-500/30",
   },
   {
-    icon: <FaBolt className="text-pink-400" size={16} />,
+    icon: <FaBolt className="text-emerald-700" size={15} />,
     title: "Event-Driven Messaging",
     stack: "Apache Kafka • Idempotent Consumers • Node.js",
     badge: "-50% Latency",
-    badgeCls: "text-pink-300 bg-pink-500/15 border-pink-500/30",
   },
   {
-    icon: <FaDatabase className="text-[#16f2b3]" size={16} />,
+    icon: <FaDatabase className="text-emerald-700" size={15} />,
     title: "Caching & Localization",
     stack: "Redis • Dynamic Config • Stampede Protection",
     badge: "-40% Latency",
-    badgeCls: "text-[#16f2b3] bg-[#16f2b3]/10 border-[#16f2b3]/30",
   },
   {
-    icon: <BsRobot className="text-amber-300" size={16} />,
+    icon: <BsRobot className="text-emerald-700" size={15} />,
     title: "AI & Cloud Infrastructure",
     stack: "Spring AI / RAG • Docker • Kubernetes • Jenkins",
     badge: "Production",
-    badgeCls: "text-amber-300 bg-amber-500/15 border-amber-500/30",
   },
 ];
 
@@ -82,50 +73,35 @@ function HeroSection() {
   const [activeTab, setActiveTab] = useState("architecture");
 
   return (
-    <section className="relative flex flex-col items-center justify-between py-8 lg:py-16 px-4 sm:px-6">
-      <img
-        src="/hero.svg"
-        alt="Hero background"
-        width={1572}
-        height={795}
-        className="absolute -top-[98px] -z-10 pointer-events-none select-none opacity-80"
-      />
-
-      {/* Subtle ambient glow orbs */}
-      <div className="pointer-events-none absolute top-10 left-10 w-64 h-64 rounded-full bg-violet-600/15 blur-3xl -z-10" />
-      <div className="pointer-events-none absolute bottom-10 right-10 w-64 h-64 rounded-full bg-pink-500/15 blur-3xl -z-10" />
-
-      <div className="w-full grid grid-cols-1 items-center lg:grid-cols-12 gap-10 lg:gap-12">
+    <section className="relative flex flex-col items-center justify-between py-6 sm:py-8 lg:py-16 px-4 sm:px-6">
+      <div className="w-full grid grid-cols-1 items-center lg:grid-cols-12 gap-8 lg:gap-12">
         {/* Left Column: Intro, Value Prop, CTAs, Quick Stats */}
-        <div className="lg:col-span-6 flex flex-col items-start justify-center space-y-6">
+        <div className="lg:col-span-6 min-w-0 flex flex-col items-start justify-center space-y-5 sm:space-y-6">
           {/* Role Status Pill */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-[#16f2b3] animate-pulse" />
-            <span className="text-xs sm:text-sm font-medium text-gray-300 tracking-wide">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white border border-zinc-200 shadow-sm max-w-full">
+            <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse shrink-0" />
+            <span className="text-[11px] sm:text-sm font-medium text-zinc-700 tracking-wide truncate">
               {personalData.designation} &bull; 2.5+ Years Experience
             </span>
           </div>
 
           {/* Main Headline */}
-          <h1 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-extrabold leading-[1.2] tracking-tight text-white">
+          <h1 className="text-[1.7rem] min-[400px]:text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold leading-[1.15] tracking-tight text-zinc-950">
             Hi, I&apos;m{" "}
-            <span className="bg-gradient-to-r from-pink-400 via-fuchsia-400 to-violet-400 bg-clip-text text-transparent">
-              {personalData.name}
-            </span>
-            .
+            <span className="text-emerald-700">{personalData.name}</span>.
             <br />
             I architect{" "}
-            <span className="text-[#16f2b3]">scalable backends</span>{" "}
+            <span className="text-emerald-700">scalable backends</span>{" "}
             &amp; AI systems.
           </h1>
 
           {/* Concise Engineering Tagline */}
-          <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-xl">
+          <p className="text-zinc-600 text-sm sm:text-base leading-relaxed max-w-xl">
             Software Engineer with 2.5+ years of experience designing fault-tolerant
             microservices, event-driven pipelines, and RAG-powered applications using{" "}
-            <span className="text-white font-medium">Java, Spring Boot, Node.js</span>,{" "}
-            <span className="text-white font-medium">Kafka, Redis, Docker, Kubernetes</span>, and{" "}
-            <span className="text-white font-medium">Spring AI</span>.
+            <span className="text-zinc-950 font-semibold">Java, Spring Boot, Node.js</span>,{" "}
+            <span className="text-zinc-950 font-semibold">Kafka, Redis, Docker, Kubernetes</span>, and{" "}
+            <span className="text-zinc-950 font-semibold">Spring AI</span>.
           </p>
 
           {/* Social Links */}
@@ -138,7 +114,7 @@ function HeroSection() {
                 rel="noreferrer"
                 aria-label={item.label}
                 title={item.label}
-                className={`w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 ${item.hoverCls}`}
+                className="w-11 h-11 rounded-xl bg-white border border-zinc-200 flex items-center justify-center text-zinc-700 hover:text-emerald-700 hover:border-emerald-300 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
               >
                 {item.icon}
               </a>
@@ -146,9 +122,9 @@ function HeroSection() {
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-3.5 pt-2 w-full">
             <a
-              className="flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white no-underline shadow-lg shadow-pink-500/20 transition-all duration-300 hover:shadow-violet-500/30 hover:scale-[1.02]"
+              className="flex items-center justify-center gap-2 rounded-full bg-emerald-700 hover:bg-emerald-800 px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white no-underline shadow-md shadow-emerald-700/15 transition-all duration-200 hover:scale-[1.02]"
               target="_blank"
               rel="noreferrer"
               href={personalData.resume}
@@ -159,17 +135,15 @@ function HeroSection() {
 
             <a
               href="#contact"
-              className="bg-gradient-to-r from-violet-600 to-pink-500 p-[1px] rounded-full transition-all duration-300 hover:scale-[1.02] no-underline"
+              className="px-5 sm:px-7 py-3 sm:py-3.5 bg-white hover:bg-emerald-50 border border-zinc-300 hover:border-emerald-400 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-800 transition-all flex items-center justify-center gap-2 no-underline shadow-sm"
             >
-              <span className="px-6 sm:px-7 py-3.5 bg-[#0d1224] hover:bg-[#131a33] rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider text-white transition-colors flex items-center gap-2">
-                <span>Contact Me</span>
-                <RiContactsFill size={16} />
-              </span>
+              <span>Contact Me</span>
+              <RiContactsFill size={16} className="text-emerald-700" />
             </a>
 
             <a
               href="#projects"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-gray-300 hover:text-[#16f2b3] transition-colors no-underline group"
+              className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs sm:text-sm font-medium text-zinc-700 hover:text-emerald-700 transition-colors no-underline group"
             >
               <span>View Projects</span>
               <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
@@ -177,46 +151,41 @@ function HeroSection() {
           </div>
 
           {/* Compact Impact Strip */}
-          <div className="w-full max-w-lg grid grid-cols-3 gap-3 pt-4 border-t border-white/10">
+          <div className="w-full max-w-lg grid grid-cols-3 gap-2 sm:gap-3 pt-4 border-t border-zinc-200">
             {HERO_STATS.map((stat) => (
-              <div key={stat.label} className="flex flex-col">
-                <span className="text-sm sm:text-base font-bold text-white">
+              <div key={stat.label} className="flex flex-col min-w-0">
+                <span className="font-display text-xs min-[380px]:text-sm sm:text-base font-bold text-zinc-950 truncate">
                   {stat.value}
                 </span>
-                <span className="text-[11px] text-gray-400">{stat.label}</span>
+                <span className="text-[10px] sm:text-[11px] text-zinc-600 leading-tight">{stat.label}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Right Column: Interactive System Architecture / API Inspector Card */}
-        <div className="lg:col-span-6 relative group w-full">
-          <div className="absolute -inset-[1px] bg-gradient-to-r from-violet-600 via-pink-500 to-fuchsia-600 rounded-2xl opacity-30 group-hover:opacity-60 transition duration-700 blur-sm" />
-
-          <div className="relative rounded-2xl border border-white/10 bg-[#0d1224]/90 backdrop-blur-xl shadow-2xl overflow-hidden">
+        <div className="lg:col-span-6 min-w-0 relative group w-full">
+          <div className="relative rounded-2xl border border-zinc-200 bg-white shadow-xl overflow-hidden">
             {/* Top accent hairline */}
-            <div className="flex flex-row">
-              <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-pink-500 to-violet-600" />
-              <div className="h-[1px] w-full bg-gradient-to-r from-violet-600 to-transparent" />
-            </div>
+            <div className="h-[2px] w-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-transparent" />
 
             {/* Header with Interactive Tabs */}
-            <div className="px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-white/[0.02]">
+            <div className="px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2.5 border-b border-zinc-200 bg-zinc-50/80">
               <div className="flex items-center gap-2">
-                <FaCogs className="text-[#16f2b3]" size={15} />
-                <span className="text-xs sm:text-sm font-semibold text-white tracking-wide">
+                <FaCogs className="text-emerald-700 shrink-0" size={15} />
+                <span className="text-xs sm:text-sm font-semibold text-zinc-950 tracking-wide">
                   System Blueprint
                 </span>
               </div>
 
-              <div className="flex items-center gap-1 bg-black/40 border border-white/10 p-1 rounded-lg">
+              <div className="flex items-center gap-1 bg-zinc-100 border border-zinc-200 p-1 rounded-lg">
                 <button
                   type="button"
                   onClick={() => setActiveTab("architecture")}
-                  className={`px-3 py-1 rounded-md text-[11px] font-semibold transition-all ${
+                  className={`px-2.5 sm:px-3 py-1 rounded-md text-[11px] font-semibold transition-all ${
                     activeTab === "architecture"
-                      ? "bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow"
-                      : "text-gray-400 hover:text-white"
+                      ? "bg-emerald-700 text-white shadow-sm"
+                      : "text-zinc-600 hover:text-zinc-950"
                   }`}
                 >
                   Architecture
@@ -224,10 +193,10 @@ function HeroSection() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("api")}
-                  className={`px-3 py-1 rounded-md text-[11px] font-mono font-semibold transition-all ${
+                  className={`px-2.5 sm:px-3 py-1 rounded-md text-[11px] font-mono font-semibold transition-all ${
                     activeTab === "api"
-                      ? "bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow"
-                      : "text-gray-400 hover:text-white"
+                      ? "bg-emerald-700 text-white shadow-sm"
+                      : "text-zinc-600 hover:text-zinc-950"
                   }`}
                 >
                   GET /profile
@@ -241,48 +210,47 @@ function HeroSection() {
                 {ARCHITECTURE_LAYERS.map((layer) => (
                   <div
                     key={layer.title}
-                    className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-violet-500/40 hover:bg-white/[0.06] transition-all duration-300"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-emerald-300 transition-all duration-200"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 mt-0.5">
                         {layer.icon}
                       </div>
                       <div className="min-w-0">
-                        <h2 className="text-sm font-semibold text-white truncate">
+                        <h2 className="text-sm font-semibold text-zinc-950">
                           {layer.title}
                         </h2>
-                        <p className="text-xs text-gray-400 mt-0.5">
+                        <p className="text-xs text-zinc-600 mt-0.5 leading-snug">
                           {layer.stack}
                         </p>
                       </div>
                     </div>
-                    <span
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border shrink-0 ${layer.badgeCls}`}
-                    >
+                    <span className="self-start sm:self-auto ml-12 sm:ml-0 text-[10px] font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                       {layer.badge}
                     </span>
                   </div>
                 ))}
 
                 {/* Bottom Production Scale Banner */}
-                <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+                <div className="mt-4 pt-3.5 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-600">
                   <span className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                    Currently @ <strong className="text-white">TCS (GeM)</strong>
+                    <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                    Currently @ <strong className="text-zinc-950">TCS (GeM)</strong>
                   </span>
-                  <span className="font-mono text-[#16f2b3]">
+                  <span className="font-mono text-emerald-700 font-medium">
                     2.5M+ Sellers &bull; 160K+ Buyers &bull; INR 5L+ Cr GMV
                   </span>
                 </div>
               </div>
             ) : (
               <div className="p-4 sm:p-6">
-                <div className="flex items-center justify-between text-[11px] font-mono text-gray-400 pb-3 mb-3 border-b border-white/10">
-                  <span>GET /api/v1/piyush</span>
-                  <span className="text-[#16f2b3] font-semibold">200 OK &bull; 14ms</span>
-                </div>
-                <pre className="overflow-x-auto font-mono text-xs sm:text-[13px] leading-relaxed text-gray-300">
-                  <code>
+                <div className="rounded-xl bg-zinc-950 p-4 sm:p-5 text-zinc-100">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 pb-3 mb-3 border-b border-zinc-800">
+                    <span>GET /api/v1/piyush</span>
+                    <span className="text-emerald-400 font-semibold">200 OK &bull; 14ms</span>
+                  </div>
+                  <pre className="overflow-x-auto font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-200">
+                    <code>
 {`{
   "name": "Piyush Gupta",
   "role": "Software Engineer",
@@ -299,8 +267,9 @@ function HeroSection() {
     "leetcodeKnight": 1804
   }
 }`}
-                  </code>
-                </pre>
+                    </code>
+                  </pre>
+                </div>
               </div>
             )}
           </div>

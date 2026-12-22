@@ -70,8 +70,9 @@ EXPERIENCE:
    - Taught 50+ students Data Structures and Algorithms, organized weekly contests, and managed student reports.
 
 TECH SKILLS:
-- Languages: Java (8/17/21), SQL, JavaScript
-- Backend & Frameworks: Spring Boot, Node.js, Spring Security, Spring Data JPA, Hibernate, Microservices, REST APIs, Apache Kafka, OpenFeign, Resilience4j, React.js
+- Languages: Java (8/17/21), SQL, JavaScript, TypeScript
+- Backend & Frameworks: Spring Boot, Node.js, Spring Security, Spring Data JPA, Hibernate, Microservices, REST APIs, Apache Kafka, OpenFeign, Resilience4j
+- Frontend & UI: React.js, Next.js, TypeScript, Tailwind CSS
 - Databases & Caching: PostgreSQL, MySQL, MongoDB, Redis
 - Cloud, DevOps & AI: Docker, Kubernetes, Jenkins, Spring AI, OpenAI, Ollama, RAG, JWT, RBAC
 - DSA: LeetCode Knight, Rating 1804, 767+ problems solved, Top 7.59% globally
@@ -217,60 +218,58 @@ function AIChatbot() {
     <>
       {/* Rotating Tooltip Label */}
       {!isOpen && showTooltip && (
-        <div className="fixed bottom-44 right-6 z-50 animate-fade-in-up">
-          <div className="bg-[#0d1224] border border-violet-500/40 text-violet-300 text-xs font-semibold px-3 py-2 rounded-full shadow-lg shadow-violet-900/30 whitespace-nowrap flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
-            {TOOLTIP_MESSAGES[tooltipIndex]}
+        <div className="fixed bottom-36 sm:bottom-40 right-4 sm:right-6 z-50 max-w-[calc(100vw-2rem)] animate-fade-in-up">
+          <div className="bg-white border border-zinc-200 text-zinc-800 text-xs font-medium px-3 py-2 rounded-full shadow-lg flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse shrink-0"></span>
+            <span className="truncate">{TOOLTIP_MESSAGES[tooltipIndex]}</span>
           </div>
           {/* Arrow pointing down */}
           <div className="flex justify-end pr-5">
-            <div className="w-2 h-2 bg-[#0d1224] border-r border-b border-violet-500/40 rotate-45 -mt-1 mr-1"></div>
+            <div className="w-2 h-2 bg-white border-r border-b border-zinc-200 rotate-45 -mt-1 mr-1"></div>
           </div>
         </div>
       )}
 
-      {/* Floating Bubble Trigger — placed above scroll-to-top (which is at bottom-8) */}
+      {/* Floating Bubble Trigger */}
       <button
+        type="button"
+        aria-label={isOpen ? "Close AI assistant" : "Open AI assistant"}
         onClick={() => setIsOpen(prev => !prev)}
-        className="fixed bottom-28 right-6 z-50 w-14 h-14 bg-gradient-to-br from-violet-600 to-pink-500 rounded-full shadow-2xl flex items-center justify-center text-white transition-transform duration-300 hover:scale-110 hover:shadow-violet-500/50 animate-bounce-slow"
+        className="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 z-50 w-11 h-11 sm:w-12 sm:h-12 bg-zinc-950 hover:bg-emerald-700 rounded-full shadow-2xl flex items-center justify-center text-white transition-all duration-300 hover:scale-105 animate-bounce-slow"
         title="Chat with Piyush's AI"
         style={{ animation: isOpen ? 'none' : undefined }}
       >
-        {isOpen ? <IoClose size={26} /> : <BsRobot size={26} />}
+        {isOpen ? <IoClose size={22} /> : <BsRobot size={22} />}
       </button>
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-44 right-6 z-50 w-[90vw] sm:w-[380px] h-[520px] flex flex-col rounded-3xl overflow-hidden shadow-2xl shadow-violet-900/40 border border-white/10">
-          
-          {/* Glow border wrapper */}
-          <div className="absolute -inset-[1px] bg-gradient-to-r from-violet-600 via-pink-500 to-fuchsia-600 rounded-3xl opacity-40 z-[-1]"></div>
-
+        <div className="fixed bottom-36 sm:bottom-40 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[380px] h-[min(70vh,500px)] flex flex-col rounded-2xl overflow-hidden shadow-2xl border border-zinc-200 bg-white">
           {/* Header */}
-          <div className="bg-gradient-to-r from-violet-600 to-pink-500 px-5 py-4 flex items-center gap-3 flex-shrink-0">
-            <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
-              <BsRobot size={20} className="text-white" />
+          <div className="bg-zinc-950 px-5 py-3.5 flex items-center gap-3 flex-shrink-0">
+            <div className="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center">
+              <BsRobot size={18} className="text-emerald-300" />
             </div>
             <div>
-              <p className="text-white font-bold text-sm leading-tight">Piyush's AI Assistant</p>
-              <p className="text-white/70 text-[10px]">Ask about skills, experience &amp; projects</p>
+              <p className="text-white font-bold text-sm leading-tight">Piyush&apos;s AI Assistant</p>
+              <p className="text-zinc-300 text-[11px]">Ask about skills, experience &amp; projects</p>
             </div>
-            <div className="ml-auto w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+            <div className="ml-auto w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto bg-[#0d1224]/95 backdrop-blur-xl px-4 py-4 space-y-4 scrollbar-thin scrollbar-thumb-violet-500/30">
+          <div className="flex-1 overflow-y-auto bg-zinc-50 px-4 py-4 space-y-4">
             {messages.map((msg, i) => (
               <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                 {msg.role === "bot" && (
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center mr-2 mt-1 flex-shrink-0">
-                    <BsRobot size={14} className="text-white" />
+                  <div className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mr-2 mt-1 flex-shrink-0">
+                    <BsRobot size={13} className="text-emerald-700" />
                   </div>
                 )}
                 <div className={`max-w-[80%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${
                   msg.role === "user"
-                    ? "bg-gradient-to-br from-violet-600 to-pink-500 text-white rounded-tr-sm"
-                    : "bg-white/10 border border-white/10 text-gray-200 rounded-tl-sm"
+                    ? "bg-emerald-700 text-white font-medium rounded-tr-sm"
+                    : "bg-white border border-zinc-200 text-zinc-800 rounded-tl-sm shadow-sm"
                 }`}>
                   {msg.text}
                 </div>
@@ -280,13 +279,13 @@ function AIChatbot() {
             {/* Loading dots */}
             {isLoading && (
               <div className="flex justify-start">
-                <div className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center mr-2 flex-shrink-0">
-                  <BsRobot size={14} className="text-white" />
+                <div className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mr-2 flex-shrink-0">
+                  <BsRobot size={13} className="text-emerald-700" />
                 </div>
-                <div className="bg-white/10 border border-white/10 px-4 py-3 rounded-2xl rounded-tl-sm flex gap-1.5 items-center">
-                  <span className="w-2 h-2 rounded-full bg-violet-400 animate-bounce [animation-delay:0ms]"></span>
-                  <span className="w-2 h-2 rounded-full bg-pink-400 animate-bounce [animation-delay:150ms]"></span>
-                  <span className="w-2 h-2 rounded-full bg-violet-400 animate-bounce [animation-delay:300ms]"></span>
+                <div className="bg-white border border-zinc-200 px-4 py-3 rounded-2xl rounded-tl-sm flex gap-1.5 items-center shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600 animate-bounce [animation-delay:0ms]"></span>
+                  <span className="w-2 h-2 rounded-full bg-zinc-400 animate-bounce [animation-delay:150ms]"></span>
+                  <span className="w-2 h-2 rounded-full bg-emerald-600 animate-bounce [animation-delay:300ms]"></span>
                 </div>
               </div>
             )}
@@ -295,12 +294,13 @@ function AIChatbot() {
 
           {/* Suggested chips */}
           {messages.length <= 2 && !isLoading && (
-            <div className="bg-[#0d1224]/95 px-4 pb-3 flex gap-2 flex-wrap border-t border-white/5">
+            <div className="bg-white px-4 pb-3 pt-2 flex gap-2 flex-wrap border-t border-zinc-200">
               {SUGGESTED_QUESTIONS.map((q, i) => (
                 <button
                   key={i}
+                  type="button"
                   onClick={() => sendMessage(q)}
-                  className="text-[10px] text-pink-300 border border-pink-500/30 bg-pink-500/10 px-3 py-1.5 rounded-full hover:bg-pink-500/20 transition-colors"
+                  className="text-[11px] text-emerald-700 border border-emerald-200 bg-emerald-50 px-3 py-1 rounded-full hover:bg-emerald-100 transition-colors"
                 >
                   {q}
                 </button>
@@ -309,19 +309,21 @@ function AIChatbot() {
           )}
 
           {/* Input Area */}
-          <div className="bg-[#0d1224]/95 border-t border-white/10 px-4 py-3 flex gap-2 items-center flex-shrink-0">
+          <div className="bg-white border-t border-zinc-200 px-4 py-3 flex gap-2 items-center flex-shrink-0">
             <input
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKey}
               disabled={isLoading}
               placeholder="Ask about Piyush..."
-              className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-violet-500 transition-colors disabled:opacity-50"
+              className="flex-1 bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-2.5 text-zinc-950 text-sm placeholder-zinc-400 focus:outline-none focus:border-emerald-600 transition-colors disabled:opacity-50"
             />
             <button
+              type="button"
+              aria-label="Send message"
               onClick={() => sendMessage()}
               disabled={!input.trim() || isLoading}
-              className="w-10 h-10 flex-shrink-0 bg-gradient-to-br from-violet-600 to-pink-500 rounded-xl flex items-center justify-center text-white hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-10 h-10 flex-shrink-0 bg-emerald-700 hover:bg-emerald-800 rounded-xl flex items-center justify-center text-white transition disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <IoSend size={16} />
             </button>

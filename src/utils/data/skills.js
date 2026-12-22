@@ -10,6 +10,9 @@ export const skillsData = [
   "Hibernate",
   "Node.js",
   "React.js",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
   "PostgreSQL",
   "MongoDB",
   "MySQL",
@@ -24,10 +27,7 @@ export const skillCategories = [
     title: "Languages",
     subtitle: "Core typed, query & scripting languages",
     colSpan: "lg:col-span-4",
-    accent: "text-[#16f2b3]",
-    bar: "from-[#16f2b3]/80 via-emerald-400/40 to-transparent",
-    iconBg: "bg-[#16f2b3]/10 border-[#16f2b3]/30 text-[#16f2b3]",
-    skills: ["Java (8/17/21)", "SQL", "JavaScript"],
+    skills: ["Java (8/17/21)", "SQL", "JavaScript", "TypeScript"],
   },
   {
     id: "backend",
@@ -35,9 +35,6 @@ export const skillCategories = [
     title: "Backend & Frameworks",
     subtitle: "High-throughput microservices, resilience & web APIs",
     colSpan: "lg:col-span-8",
-    accent: "text-violet-400",
-    bar: "from-violet-500/80 via-indigo-400/40 to-transparent",
-    iconBg: "bg-violet-500/15 border-violet-500/30 text-violet-300",
     skills: [
       "Spring Boot",
       "Node.js",
@@ -49,29 +46,30 @@ export const skillCategories = [
       "Apache Kafka",
       "OpenFeign",
       "Resilience4j",
-      "React.js",
     ],
   },
   {
-    id: "databases",
+    id: "frontend",
     num: "03",
+    title: "Frontend & UI",
+    subtitle: "Modern component architecture, SSR & utility-first styling",
+    colSpan: "lg:col-span-6",
+    skills: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    id: "databases",
+    num: "04",
     title: "Databases & Caching",
     subtitle: "Relational, NoSQL & distributed in-memory caching",
-    colSpan: "lg:col-span-5",
-    accent: "text-pink-400",
-    bar: "from-pink-500/80 via-fuchsia-400/40 to-transparent",
-    iconBg: "bg-pink-500/15 border-pink-500/30 text-pink-300",
+    colSpan: "lg:col-span-6",
     skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
   },
   {
     id: "cloud-ai",
-    num: "04",
+    num: "05",
     title: "Cloud, DevOps & AI",
     subtitle: "Containers, CI/CD pipelines, LLM/RAG workflows & security",
-    colSpan: "lg:col-span-7",
-    accent: "text-amber-300",
-    bar: "from-amber-400/80 via-orange-400/40 to-transparent",
-    iconBg: "bg-amber-400/15 border-amber-400/30 text-amber-300",
+    colSpan: "lg:col-span-12",
     skills: [
       "Docker",
       "Kubernetes",
@@ -89,6 +87,6 @@ export const skillCategories = [
 // Legacy exports kept for compatibility
 export const ProgrammingData = skillCategories[0].skills;
 export const backData = skillCategories[1].skills;
-export const DatabaseData = skillCategories[2].skills;
-export const ExtraData = skillCategories[3].skills;
-export const FrontData = ["React.js", "Next JS", "Tailwind"];
+export const FrontData = skillCategories[2].skills;
+export const DatabaseData = skillCategories[3].skills;
+export const ExtraData = skillCategories[4].skills;

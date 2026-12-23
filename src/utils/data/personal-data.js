@@ -15,5 +15,5 @@ export const personalData = {
   leetcode: "https://leetcode.com/u/CodWin123/",
   devUsername: "",
   resume:
-    "https://drive.google.com/file/d/1kO19iZ0tc8Sg_wofKIesoVgCAZphb5Ih/view",
+    "https://drive.google.com/file/d/1yp0dzQfbOr8PaFLdLu4bkpdRhAUOI2rt/view?usp=sharing",
 };
